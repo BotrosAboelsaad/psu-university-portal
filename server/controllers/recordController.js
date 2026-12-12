@@ -2,10 +2,11 @@ const fs = require("fs/promises");
 const path = require("path");
 const recordRepo = require("../repositories/recordRepo");
 const studentRepo = require("../repositories/studentRepo");
-
+const os = require("os");
 async function removeFileIfExists(attachmentUrl) {
     if (!attachmentUrl) return;
-    const fullPath = path.join(__dirname, "..", attachmentUrl);
+    const filename = path.basename(attachmentUrl);
+    const fullPath = path.join(os.tmpdir(), "psu-uploads", filename);
     await fs.unlink(fullPath).catch(() => { });
 }
 

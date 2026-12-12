@@ -1,11 +1,12 @@
 const path = require("path");
+const os = require("os");
 const fs = require("fs/promises");
 const crypto = require("crypto");
 const multer = require("multer");
 const sharp = require("sharp");
 const approvedLists = require("../data/approvedLists.json");
 
-const UPLOADS_DIR = path.join(__dirname, "../uploads");
+const UPLOADS_DIR = path.join(os.tmpdir(), "psu-uploads");
 
 const IMAGE_MIMES = ["image/jpeg", "image/png", "image/webp"];
 const DOC_MIMES = [

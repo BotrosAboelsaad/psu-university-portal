@@ -12,12 +12,12 @@ const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const recordRoutes = require("./routes/recordRoutes");
 const courseRoutes = require("./routes/courseRoutes");
-
+const os = require("os");
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(path.join(os.tmpdir(), "psu-uploads")));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/config", async (req, res) => {
