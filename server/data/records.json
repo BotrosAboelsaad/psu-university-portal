@@ -1,0 +1,74 @@
+[
+  {
+    "id": "3cfb7e92-7c2d-4f38-86af-44c3eef6852e",
+    "studentId": "e589c721-0cdd-49be-bc31-e374be2dbba1",
+    "studentName": "Botros Saad",
+    "studentLevel": 5,
+    "category": "Courses & Certifications",
+    "title": "Web Development using Node js",
+    "description": "we try , we create , we are the avengars",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "React"
+    ],
+    "date": "2026-12-12",
+    "attachmentUrl": "/uploads/455fd0ca-4bc5-4460-b3f8-a0eee308e6d8.webp",
+    "attachmentType": "image",
+    "attachmentName": "ID college.jpg",
+    "status": "approved",
+    "reviewNote": "",
+    "reviewedBy": "karim karim",
+    "createdAt": "2026-12-12T18:55:29.228Z"
+  },
+  {
+    "id": "a704638f-b383-4607-9bfb-ea5950734c02",
+    "studentId": "071c8ccc-06af-4374-b13d-1e219755ec00",
+    "studentName": "Samira omar",
+    "studentLevel": 4,
+    "category": "Projects",
+    "title": "Web Diploma at Singapore institution",
+    "description": "I materalized blablablalbla and gained blanlanlalnla",
+    "skills": [
+      "HTML/CSS",
+      "JavaScript",
+      "Node.js",
+      "React",
+      "Digital Signal Processing",
+      "Control Systems"
+    ],
+    "date": "2026-12-12",
+    "attachmentUrl": "/uploads/b6bfecdb-cd66-4134-b85c-a3ef9dba515d.webp",
+    "attachmentType": "image",
+    "attachmentName": "ID college.jpg",
+    "status": "pending",
+    "reviewNote": "",
+    "reviewedBy": null,
+    "createdAt": "2026-12-12T20:45:08.296Z"
+  },
+  {
+    "id": "bf3d3641-6fae-4506-bbf7-f78850efe3bf",
+    "facultyId": "eng",
+    "facultyName": "Faculty of Engineering",
+    "department": "Electrical Engineering (Computer & Control)",
+    "studentId": "24405692-1206-4136-948c-adf6b356764a",
+    "studentName": "Botros Aboelsaad",
+    "studentLevel": 5,
+    "category": "Courses & Certifications",
+    "title": "Web Development Project",
+    "description": "A Little Experience on the AI-World Testing How AI would handle the websites",
+    "skills": [
+      "JavaScript",
+      "HTML/CSS",
+      "Node.js"
+    ],
+    "date": "2026-12-12",
+    "attachmentUrl": "/uploads/da718f20-fca2-4410-b7da-704082c49f37.webp",
+    "attachmentType": "image",
+    "attachmentName": "Youth Welcome in the Church.png",
+    "status": "approved",
+    "reviewNote": "Good , Thumbs Up keep the Hard Work.",
+    "reviewedBy": "Prof. Dr. Taha",
+    "createdAt": "2026-12-12T21:53:46.575Z"
+  }
+]

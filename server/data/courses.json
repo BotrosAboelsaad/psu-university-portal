@@ -1,0 +1,1792 @@
+[
+  {
+    "code": "ENG101",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Engineering Mathematics I",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG102",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Engineering Mechanics & Physics",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": "8428f3eb-196e-4785-841e-1d07f642297a",
+    "professorName": "Mostafa Sanad"
+  },
+  {
+    "code": "ENG201",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Object-Oriented Programming",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "ENG101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG202",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Signals & Linear Systems",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "ENG102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG301",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Web Engineering & Databases",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "ENG201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG302",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Digital Signal Processing",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "ENG202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG401",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Digital Control Systems",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "ENG302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG402",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Computer Networks & Security",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "ENG301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG501",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "GPU Parallel Computing Architecture",
+    "year": 5,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "ENG401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ENG502",
+    "facultyId": "eng",
+    "department": "All",
+    "name": "Senior Graduation Project",
+    "year": 5,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "ENG501"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED101",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Human Anatomy & Embryology",
+    "year": 1,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED102",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Medical Physiology & Histology",
+    "year": 1,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 0,
+    "prerequisites": [
+      "MED101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED201",
+    "facultyId": "med",
+    "department": "All",
+    "name": "General Pathology",
+    "year": 2,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2,
+    "prerequisites": [
+      "MED102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED202",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Medical Microbiology & Immunology",
+    "year": 2,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2,
+    "prerequisites": [
+      "MED201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED301",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Clinical Pharmacology",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "MED202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED302",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Forensic Medicine & Toxicology",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "MED301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED401",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Internal Medicine Clerkship",
+    "year": 4,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "MED302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED402",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Pediatrics & Neonatology",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "MED401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED501",
+    "facultyId": "med",
+    "department": "All",
+    "name": "General Surgery & Trauma",
+    "year": 5,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "MED402"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MED502",
+    "facultyId": "med",
+    "department": "All",
+    "name": "Obstetrics, Gynecology & Clinical Capstone",
+    "year": 5,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "MED501"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM101",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Pharmaceutical Organic Chemistry",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM102",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Analytical Chemistry & Botany",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "PHM101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM201",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Physical Pharmaceutics",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PHM102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM202",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Dosage Form Design",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PHM201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM301",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Biopharmaceutics & Pharmacokinetics",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "PHM202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM302",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Medicinal Chemistry",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "PHM301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM401",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Pharmacotherapy I",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PHM302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM402",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Industrial Pharmacy & Quality Control",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PHM401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM501",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Hospital & Clinical Pharmacy",
+    "year": 5,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "PHM402"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHM502",
+    "facultyId": "pharm",
+    "department": "All",
+    "name": "Drug Discovery & Pharmacy Practice",
+    "year": 5,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "PHM501"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT101",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Kinesiology & Biomechanics I",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT102",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Therapeutic Exercise Foundations",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "PT101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT201",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Electrotherapy & Physical Agents",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PT102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT202",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Manual Therapy & Assessment",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PT201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT301",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Orthopedic Physical Therapy",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "PT202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT302",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Cardiopulmonary Rehabilitation",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "PT301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT401",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Neurological Physical Therapy",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PT302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT402",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Pediatric & Geriatric Rehab",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PT401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT501",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Sports Injury Rehabilitation",
+    "year": 5,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "PT402"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PT502",
+    "facultyId": "pt",
+    "department": "All",
+    "name": "Clinical Hospital Internship",
+    "year": 5,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "PT501"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT101",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Dental Anatomy & Morphology",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT102",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Oral Histology & Embryology",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "DNT101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT201",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Dental Biomaterials",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "DNT102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT202",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Preclinical Operative Dentistry",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "DNT201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT301",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Endodontics & Restorative Care",
+    "year": 3,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "DNT202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT302",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Fixed & Removable Prosthodontics",
+    "year": 3,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "DNT301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT401",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Oral Medicine & Periodontology",
+    "year": 4,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "DNT302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT402",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Orthodontics & Pediatric Dentistry",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "DNT401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT501",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Oral & Maxillofacial Surgery",
+    "year": 5,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "DNT402"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "DNT502",
+    "facultyId": "dent",
+    "department": "All",
+    "name": "Comprehensive Clinical Dentistry",
+    "year": 5,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.5,
+    "prerequisites": [
+      "DNT501"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI101",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Calculus & Linear Algebra",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI102",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "General Physics & Chemistry",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI201",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Data Structures & Algorithms",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "SCI101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI202",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Differential Equations & Probability",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "SCI101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI301",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Quantum & Statistical Mechanics",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "SCI202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI302",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Numerical Analysis & Scientific Computing",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "SCI201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI401",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Computational Modeling",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "SCI302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SCI402",
+    "facultyId": "sci",
+    "department": "All",
+    "name": "Senior Scientific Thesis",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "SCI401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM101",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Principles of Financial Accounting",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM102",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Principles of Management & Economics",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM201",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Intermediate Accounting & Costing",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "COM101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM202",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Business Statistics & Operations",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "COM102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM301",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Corporate Finance & Investment",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "COM201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM302",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Auditing & Taxation Systems",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "COM301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM401",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Strategic Management",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "COM202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "COM402",
+    "facultyId": "com",
+    "department": "All",
+    "name": "Economic Feasibility Studies",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "COM401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS101",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Introduction to Information Systems",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS102",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Business Programming Fundamentals",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "MIS101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS201",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Relational Databases & SQL",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "MIS102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS202",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Systems Analysis & Design",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "MIS201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS301",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Enterprise Resource Planning (ERP)",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "MIS202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS302",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "E-Business & Digital Transformation",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "MIS301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS401",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Business Intelligence & Data Mining",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "MIS302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "MIS402",
+    "facultyId": "mtis",
+    "department": "All",
+    "name": "Decision Support Capstone Project",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "MIS401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU101",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Foundations of Education",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU102",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Introduction to Psychology",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU201",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Developmental & Educational Psychology",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "EDU102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU202",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Teaching Methods & Pedagogy",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "EDU101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU301",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Curriculum Design & Evaluation",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "EDU202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU302",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Educational Measurement & Testing",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "EDU201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU401",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "School Administration & Leadership",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "EDU301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "EDU402",
+    "facultyId": "edu",
+    "department": "All",
+    "name": "Field Teaching Practicum",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "EDU401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE101",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Instructional Media & Design",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE102",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Visual & Digital Communication",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "SPE101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE201",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "E-Learning Systems & Platforms",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "SPE102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE202",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Multimedia Production Lab",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "SPE201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE301",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Interactive Educational Software",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "SPE202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE302",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Smart Classroom Technologies",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "SPE301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE401",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Instructional Systems Evaluation",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "SPE302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "SPE402",
+    "facultyId": "spedu",
+    "department": "All",
+    "name": "Graduation Exhibition & Practicum",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "SPE401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART101",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Academic Writing & Rhetoric",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART102",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Introduction to Humanities & Civilization",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART201",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Applied Linguistics & Phonetics",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "ART101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART202",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Comparative Literature & Translation",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "ART201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART301",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Modern Literary Criticism",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "ART202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART302",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Research Methodology in Humanities",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "ART102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART401",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Specialized Translation Workshop",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "ART301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "ART402",
+    "facultyId": "arts",
+    "department": "All",
+    "name": "Senior Graduation Dissertation",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "ART302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW101",
+    "facultyId": "law",
+    "department": "All",
+    "name": "Introduction to Legal Sciences",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW102",
+    "facultyId": "law",
+    "department": "All",
+    "name": "History of Law & Constitutional Theory",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [
+      "LAW101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW201",
+    "facultyId": "law",
+    "department": "All",
+    "name": "Civil Law & Obligations",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "LAW101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW202",
+    "facultyId": "law",
+    "department": "All",
+    "name": "General Criminal Law",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "LAW102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW301",
+    "facultyId": "law",
+    "department": "All",
+    "name": "Commercial & Corporate Law",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "LAW201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW302",
+    "facultyId": "law",
+    "department": "All",
+    "name": "Maritime & Port Legislation",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "LAW301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW401",
+    "facultyId": "law",
+    "department": "All",
+    "name": "Civil & Commercial Procedure",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "LAW301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "LAW402",
+    "facultyId": "law",
+    "department": "All",
+    "name": "International Commercial Arbitration",
+    "year": 4,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "LAW401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR101",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Fundamentals of Nursing Practice",
+    "year": 1,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR102",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Health Assessment & Clinical Skills",
+    "year": 1,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 0,
+    "prerequisites": [
+      "NUR101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR201",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Adult Medical-Surgical Nursing I",
+    "year": 2,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2,
+    "prerequisites": [
+      "NUR102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR202",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Adult Medical-Surgical Nursing II",
+    "year": 2,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2,
+    "prerequisites": [
+      "NUR201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR301",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Maternal & Newborn Health Nursing",
+    "year": 3,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "NUR202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR302",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Pediatric Nursing",
+    "year": 3,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.2,
+    "prerequisites": [
+      "NUR301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR401",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Critical Care & Emergency Nursing",
+    "year": 4,
+    "semester": 1,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "NUR302"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "NUR402",
+    "facultyId": "nurs",
+    "department": "All",
+    "name": "Nursing Leadership & Clinical Internship",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.4,
+    "prerequisites": [
+      "NUR401"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE101",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Exercise Physiology & Functional Anatomy",
+    "year": 1,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE102",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Foundations of Physical Education",
+    "year": 1,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 0,
+    "prerequisites": [],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE201",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Biomechanics of Athletic Motion",
+    "year": 2,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PHE101"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE202",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Motor Learning & Sports Psychology",
+    "year": 2,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2,
+    "prerequisites": [
+      "PHE102"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE301",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Sports Training Theory & Periodization",
+    "year": 3,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "PHE201"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE302",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Sports Nutrition & First Aid",
+    "year": 3,
+    "semester": 2,
+    "credits": 3,
+    "minGpa": 2.1,
+    "prerequisites": [
+      "PHE202"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE401",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Sports Facility & Event Management",
+    "year": 4,
+    "semester": 1,
+    "credits": 3,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PHE301"
+    ],
+    "professorId": null,
+    "professorName": null
+  },
+  {
+    "code": "PHE402",
+    "facultyId": "phed",
+    "department": "All",
+    "name": "Coaching Practicum & Field Project",
+    "year": 4,
+    "semester": 2,
+    "credits": 4,
+    "minGpa": 2.3,
+    "prerequisites": [
+      "PHE401"
+    ],
+    "professorId": null,
+    "professorName": null
+  }
+]

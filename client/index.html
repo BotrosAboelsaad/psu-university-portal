@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Port Said University — Official Academic &amp; Competency Portal</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    <!-- Sticky University Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="brand">
+                <div class="brand-crest">PSU</div>
+                <div>
+                    <h1>Port Said University</h1>
+                    <small>Official Academic Transcript &amp; Student Skill Ecosystem</small>
+                </div>
+            </div>
+
+            <!-- Public Landing Navigation -->
+            <div id="publicNav" class="nav-links">
+                <a href="#facultiesShowcase" class="nav-link-anchor">14 Faculties</a>
+                <a href="#universityNews" class="nav-link-anchor">Campus News</a>
+                <a href="#portalAccess" class="nav-link-anchor btn-nav-cta">Access Portal</a>
+            </div>
+
+            <!-- Authenticated Workspace Navigation -->
+            <div id="navLinks" class="nav-links hidden">
+                <span id="navFacultyChip" class="faculty-chip">PSU</span>
+                <button class="nav-btn active" data-view="profileView">Profile &amp; Report</button>
+                <button class="nav-btn student-only" data-view="recordsView">Achievements</button>
+                <button class="nav-btn student-only" data-view="coursesView">Course Registration</button>
+                <button class="nav-btn prof-only" data-view="profSubjectsView">My Teaching Subjects</button>
+                <button class="nav-btn staff-only" data-view="reviewView">
+                    Verification Queue <span id="pendingBadge" class="pill-count">0</span>
+                </button>
+                <button class="nav-btn dean-only" data-view="deanView">Faculty Dean Control</button>
+                <button class="nav-btn uni-only" data-view="uniPrincipalView">University Oversight</button>
+                <button id="logoutBtn" class="btn btn-gold-outline">Sign Out</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PUBLIC UNIVERSITY LANDING & LOGIN ==================== -->
+    <div id="landingWrapper">
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="hero-pill">PORT SAID UNIVERSITY • PORT FOUAD &amp; PORT SAID CAMPUSES</span>
+                    <h2>One University. Fourteen Faculties. Verified Academic Excellence.</h2>
+                    <p>
+                        A unified academic and competency platform serving all 14 faculties of Port Said
+                        University—combining
+                        prerequisite-gated course registration, official GPA transcripts, exclusive faculty subject
+                        assignments,
+                        and verified student skill portfolios.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-pill"><strong>14</strong><span>PSU Faculties</span></div>
+                        <div class="stat-pill"><strong id="heroCoursesCount">110+</strong><span>Predefined
+                                Courses</span></div>
+                        <div class="stat-pill"><strong>4 Tiers</strong><span>Role Governance</span></div>
+                    </div>
+
+                    <div class="actions" style="margin-top:1.4rem;">
+                        <a href="#portalAccess" class="btn btn-gold">Enter Academic Portal</a>
+                        <a href="#facultiesShowcase" class="btn btn-hero-outline">Browse Faculties &amp; Curricula</a>
+                    </div>
+                </div>
+
+                <!-- Portal Login & Registration Card -->
+                <div id="portalAccess" class="card auth-card">
+                    <div class="tabs">
+                        <button id="showLoginTab" class="tab active">Portal Login</button>
+                        <button id="showRegisterTab" class="tab">Student / Professor Signup</button>
+                    </div>
+
+                    <!-- LOGIN FORM -->
+                    <form id="loginForm" class="form-grid">
+                        <div>
+                            <label class="label">Select Portal / PSU Faculty</label>
+                            <select id="loginFaculty" required></select>
+                        </div>
+                        <div>
+                            <label class="label">University Email</label>
+                            <input type="email" id="loginEmail" placeholder="name@eng.psu.edu.eg" required />
+                        </div>
+                        <div>
+                            <label class="label">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Sign In to Portal</button>
+
+                        <details class="principal-hint">
+                            <summary>Pre-Defined University &amp; Faculty Principal Credentials</summary>
+                            <div class="muted" style="margin-top:0.45rem; display:grid; gap:0.35rem;">
+                                <div>
+                                    <strong>University Principal (All 14 Faculties — Read-Only
+                                        Oversight):</strong><br />
+                                    Select <em>Port Said University — Central Administration</em> →
+                                    <code>president@psu.edu.eg</code> / <code>University@2026</code>
+                                </div>
+                                <div>
+                                    <strong>Faculty Principal / Dean (Local Faculty Control):</strong><br />
+                                    Select any faculty → <code>dean.[code]@psu.edu.eg</code> (e.g.,
+                                    <code>dean.eng@psu.edu.eg</code>,
+                                    <code>dean.med@psu.edu.eg</code>) / <code>Dean@2026</code>
+                                </div>
+                            </div>
+                        </details>
+                    </form>
+
+                    <!-- REGISTRATION FORM (STUDENT & PROFESSOR ONLY — PRINCIPALS ARE PRE-DEFINED) -->
+                    <form id="registerForm" class="form-grid hidden">
+                        <div>
+                            <label class="label">Account Role</label>
+                            <select id="regRole" required>
+                                <option value="student">Undergraduate Student</option>
+                                <option value="professor">Faculty Professor</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="label">Port Said University Faculty</label>
+                            <select id="regFaculty" required></select>
+                        </div>
+
+                        <div>
+                            <label class="label">Academic Department</label>
+                            <select id="regDepartment" required></select>
+                        </div>
+
+                        <div class="two-col">
+                            <div>
+                                <label class="label">Full Name</label>
+                                <input type="text" id="regName" placeholder="e.g. Sara Ahmed" required />
+                            </div>
+                            <div id="studentLevelGroup">
+                                <label class="label">Current Academic Year</label>
+                                <select id="regLevel"></select>
+                            </div>
+                            <div id="profLevelGroup" class="hidden">
+                                <label class="label">Record Review Year</label>
+                                <select id="regAssignedLevel"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="label">University Email</label>
+                            <input type="email" id="regEmail" placeholder="sara@psu.edu.eg" required />
+                        </div>
+
+                        <div>
+                            <label class="label">Strong Password</label>
+                            <input type="password" id="regPassword"
+                                placeholder="8+ chars, Uppercase, Lowercase & Number" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Create University Account</button>
+                    </form>
+
+                    <p id="authError" class="error-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive 14-Faculty Explorer -->
+        <section id="facultiesShowcase" class="container section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PORT SAID UNIVERSITY COLLEGES</span>
+                    <h2>Explore All 14 Faculties &amp; Predefined Curricula</h2>
+                </div>
+                <p class="muted">Select any faculty card to inspect its departments and filter courses by Year &amp;
+                    Semester.</p>
+            </div>
+
+            <div id="facultiesGrid" class="faculties-grid"></div>
+
+            <!-- Interactive Curriculum Drawer -->
+            <div id="facultyPreviewBox" class="card preview-drawer hidden">
+                <div class="section-header">
+                    <div>
+                        <h3 id="previewFacultyTitle">Faculty Name</h3>
+                        <p id="previewFacultyMeta" class="muted"></p>
+                    </div>
+                    <div class="actions">
+                        <select id="previewYearFilter" style="width:120px;"></select>
+                        <select id="previewSemFilter" style="width:130px;">
+                            <option value="ALL">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                        </select>
+                        <button id="closePreviewBtn" class="btn btn-outline">Close</button>
+                    </div>
+                </div>
+                <div id="previewDepartments" class="tag-list" style="margin:0.75rem 0;"></div>
+                <div id="previewCoursesTable"></div>
+            </div>
+        </section>
+
+        <!-- Latest University News -->
+        <section id="universityNews" class="container section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OFFICIAL UNIVERSITY BULLETINS</span>
+                    <h2>Latest Port Said University News</h2>
+                </div>
+            </div>
+            <div id="newsGrid" class="news-grid"></div>
+        </section>
+
+        <footer class="footer">
+            <div class="container footer-inner">
+                <span>&copy; 2026 Port Said University — Port Fouad &amp; Port Said Campuses, Egypt</span>
+                <span>Centralized Academic Transcript &amp; Student Skill Record System</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== AUTHENTICATED WORKSPACE ==================== -->
+    <main id="workspaceSection" class="container hidden">
+        <!-- 1. PROFILE & OFFICIAL STUDENT REPORT VIEW -->
+        <div id="profileView" class="view-panel">
+            <div class="card profile-hero">
+                <div class="profile-header">
+                    <div>
+                        <div class="role-row">
+                            <span id="profileRoleBadge" class="badge badge-navy">STUDENT</span>
+                            <span id="profileFacultyBadge" class="badge badge-emerald">Faculty</span>
+                            <span id="profileLevelBadge" class="badge badge-gold">Year 1</span>
+                            <span id="profileGpaBadge" class="badge badge-green">GPA: 0.00</span>
+                        </div>
+                        <h2 id="profileName">User Name</h2>
+                        <p id="profileDeptText" class="dept-subtitle">Department</p>
+                        <p id="profileEmail" class="muted">user@psu.edu.eg</p>
+                        <p id="profileBio" class="bio-text">No bio added yet.</p>
+                        <div id="profileLinks" class="social-links"></div>
+                    </div>
+                    <div class="actions">
+                        <button id="printReportBtn" class="btn btn-outline student-only" onclick="window.print()">Print
+                            Official Report</button>
+                        <button id="editProfileBtn" class="btn btn-primary">Edit Profile</button>
+                    </div>
+                </div>
+
+                <form id="profileForm" class="form-grid hidden">
+                    <div class="two-col">
+                        <div>
+                            <label class="label">Full Name</label>
+                            <input type="text" id="editName" required />
+                        </div>
+                        <div id="editDeptWrapper">
+                            <label class="label">Department</label>
+                            <select id="editDepartment"></select>
+                        </div>
+                    </div>
+                    <div id="editLevelWrapper">
+                        <label class="label">Academic Year</label>
+                        <select id="editLevel"></select>
+                    </div>
+                    <div>
+                        <label class="label">Academic Bio</label>
+                        <textarea id="editBio" rows="2" maxlength="250"></textarea>
+                    </div>
+                    <div class="two-col">
+                        <input type="url" id="editLinkedin" placeholder="LinkedIn URL (https://linkedin.com/in/...)" />
+                        <input type="url" id="editGithub" placeholder="GitHub URL (https://github.com/...)" />
+                        <input type="url" id="editBehance" placeholder="Behance URL (https://behance.net/...)" />
+                        <input type="url" id="editPortfolio" placeholder="Portfolio URL (https://...)" />
+                    </div>
+                    <p id="profileError" class="error-msg"></p>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" id="cancelProfileBtn" class="btn btn-outline">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="studentReportContainer" class="student-only"></div>
+        </div>
+
+        <!-- 2. STUDENT ACHIEVEMENTS VIEW -->
+        <div id="recordsView" class="view-panel hidden">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <h3 id="recordFormTitle">Submit Achievement for Faculty Verification</h3>
+                        <p class="muted">Submissions stay in Pending Review until verified by your faculty's year
+                            supervisor.</p>
+                    </div>
+                    <button id="toggleRecordFormBtn" class="btn btn-primary">+ Submit Record</button>
+                </div>
+
+                <form id="recordForm" class="form-grid hidden">
+                    <input type="hidden" id="recordId" />
+                    <div class="two-col">
+                        <div>
+                            <label class="label">Category</label>
+                            <select id="recordCategory" required></select>
+                        </div>
+                        <div>
+                            <label class="label">Completion Date</label>
+                            <input type="date" id="recordDate" required />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label">Achievement Title</label>
+                        <input type="text" id="recordTitle" maxlength="90" required />
+                    </div>
+                    <div>
+                        <label class="label">Description &amp; Outcomes</label>
+                        <textarea id="recordDescription" rows="3" maxlength="450"></textarea>
+                        <small id="descCounter" class="muted">0 / 450</small>
+                    </div>
+                    <div>
+                        <label class="label">Verified Skills (up to 6)</label>
+                        <div id="skillsPicker" class="skills-picker"></div>
+                    </div>
+                    <div>
+                        <label class="label">Supporting Proof (PDF, Word, PowerPoint, or Image &le; 10 MB)</label>
+                        <input type="file" id="recordAttachment"
+                            accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.ppt,.pptx" />
+                    </div>
+                    <p id="recordError" class="error-msg"></p>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                        <button type="button" id="cancelRecordBtn" class="btn btn-outline">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="filter-bar">
+                <h3>My Skill &amp; Achievement Record (<span id="recordCount">0</span>)</h3>
+                <div class="actions">
+                    <select id="statusFilter">
+                        <option value="ALL">All Statuses</option>
+                        <option value="approved">Verified Only</option>
+                        <option value="pending">Pending Review</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <select id="categoryFilter">
+                        <option value="ALL">All Categories</option>
+                    </select>
+                </div>
+            </div>
+            <div id="recordsGrid" class="records-grid"></div>
+        </div>
+
+        <!-- 3. STUDENT SEMESTER SUBJECT REGISTRATION VIEW -->
+        <div id="coursesView" class="view-panel hidden">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <h3 id="semesterHeaderTitle">Semester Subject Registration</h3>
+                        <p class="muted">Showing subjects offered in your faculty for your current year and active
+                            semester.</p>
+                    </div>
+                    <div class="credit-summary">
+                        <span class="badge badge-navy">Selected Load: <strong id="selectedCredits">0</strong> / 18
+                            Cr</span>
+                    </div>
+                </div>
+
+                <div id="passedCoursesBar" class="passed-bar"></div>
+                <div id="coursesList" class="courses-grid"></div>
+
+                <p id="courseError" class="error-msg"></p>
+                <p id="courseSuccess" class="success-msg"></p>
+                <div class="actions" style="margin-top: 1rem;">
+                    <button id="saveCoursesBtn" class="btn btn-primary">Confirm Semester Registration</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. PROFESSOR SUBJECT CLAIMING VIEW -->
+        <div id="profSubjectsView" class="view-panel hidden">
+            <div class="card">
+                <h3>Faculty Subject Selection (All Years &amp; Semesters)</h3>
+                <p class="muted">
+                    Select one or multiple subjects across any year in your faculty to teach. Once claimed by a
+                    professor, a subject is locked from other faculty members.
+                </p>
+                <p id="profSubjectError" class="error-msg"></p>
+            </div>
+            <div id="profSubjectsGrid" class="courses-grid"></div>
+        </div>
+
+        <!-- 5. PROFESSOR / DEAN VERIFICATION QUEUE -->
+        <div id="reviewView" class="view-panel hidden">
+            <div class="card">
+                <h3>Student Achievement Verification Queue</h3>
+                <p class="muted">Inspect attached evidence and verify whether each student submission is authentic.</p>
+            </div>
+            <div id="reviewGrid" class="records-grid"></div>
+        </div>
+
+        <!-- 6. FACULTY DEAN / PRINCIPAL LOCAL CONTROL PANEL -->
+        <div id="deanView" class="view-panel hidden">
+            <div class="card">
+                <h3 id="adminSubjectFormTitle">Faculty Curriculum Manager — Add or Edit Subject</h3>
+                <p class="muted">Add new subjects or edit names, credit hours, years, and semesters for your faculty.
+                </p>
+
+                <form id="adminSubjectForm" class="form-grid">
+                    <input type="hidden" id="editSubjectMode" value="create" />
+                    <div class="two-col">
+                        <div>
+                            <label class="label">Subject Code</label>
+                            <input type="text" id="subCode" placeholder="e.g. ENG408" required />
+                        </div>
+                        <div>
+                            <label class="label">Subject Name</label>
+                            <input type="text" id="subName" placeholder="e.g. Robotics & Autonomous Systems" required />
+                        </div>
+                    </div>
+                    <div class="three-col">
+                        <div>
+                            <label class="label">Academic Year</label>
+                            <select id="subYear"></select>
+                        </div>
+                        <div>
+                            <label class="label">Semester</label>
+                            <select id="subSemester">
+                                <option value="1">First Semester (Sem 1)</option>
+                                <option value="2">Second Semester (Sem 2)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="label">Credit Hours</label>
+                            <input type="number" id="subCredits" min="1" max="6" value="3" required />
+                        </div>
+                    </div>
+                    <div class="two-col">
+                        <div>
+                            <label class="label">Minimum Required GPA</label>
+                            <input type="number" step="0.1" min="0" max="4" id="subMinGpa" value="2.0" />
+                        </div>
+                        <div>
+                            <label class="label">Prerequisite Codes (comma-separated)</label>
+                            <input type="text" id="subPrereqs" placeholder="e.g. ENG201, ENG301" />
+                        </div>
+                    </div>
+                    <p id="adminSubError" class="error-msg"></p>
+                    <p id="adminSubSuccess" class="success-msg"></p>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary" id="saveSubjectBtn">Publish Subject to
+                            Curriculum</button>
+                        <button type="button" class="btn btn-outline hidden" id="cancelEditSubjectBtn">Cancel
+                            Edit</button>
+                    </div>
+                </form>
+
+                <h4 style="margin-top:1.5rem; margin-bottom:0.65rem;">Faculty Curriculum &amp; Professor Teaching
+                    Assignments</h4>
+                <div id="adminCurriculumTable"></div>
+            </div>
+
+            <div class="card">
+                <h3>Faculty Student Records, Active Semester &amp; Past-Year Grades</h3>
+                <p class="muted">Update student year/semester or enter past-year grades to recalculate GPA and unlock
+                    prerequisites.</p>
+                <div id="adminUsersList" class="admin-list"></div>
+            </div>
+
+            <div class="card">
+                <h3>Faculty Access &amp; Teaching Assignment Log</h3>
+                <p class="muted">Chronological audit trail of who joined, when, and which professor claimed each
+                    subject.</p>
+                <div id="adminLogsList" class="logs-list"></div>
+            </div>
+        </div>
+
+        <!-- 7. UNIVERSITY PRINCIPAL (ALL-UNIVERSITY READ-ONLY OVERSIGHT + CAMPUS NEWS) -->
+        <div id="uniPrincipalView" class="view-panel hidden">
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <h3>Port Said University — Central Executive Oversight</h3>
+                        <p class="muted">
+                            University-wide analytics, faculty directories, and student rosters across all 14 faculties
+                            (Read-Only integrity mode).
+                        </p>
+                    </div>
+                    <span class="badge badge-gold">READ-ONLY GOVERNANCE</span>
+                </div>
+                <div id="uniKpiStrip" class="kpi-strip" style="margin-top:1rem;"></div>
+                <div id="uniFacultiesTable"></div>
+            </div>
+
+            <div class="card">
+                <div class="section-header">
+                    <div>
+                        <h3>University-Wide Roster (Professors &amp; Students)</h3>
+                        <p class="muted">Filter by faculty to inspect enrolled students, GPAs, and teaching professors.
+                        </p>
+                    </div>
+                    <select id="uniFacultyFilter" style="width:280px;">
+                        <option value="ALL">All 14 PSU Faculties</option>
+                    </select>
+                </div>
+                <div id="uniRosterTable"></div>
+            </div>
+
+            <div class="card">
+                <h3>Publish Official Port Said University News Bulletin</h3>
+                <p class="muted">Announcements published here appear immediately on the public university homepage.</p>
+                <form id="uniNewsForm" class="form-grid">
+                    <div class="two-col">
+                        <div>
+                            <label class="label">Category Tag</label>
+                            <input type="text" id="newsTag" placeholder="e.g. Academic Calendar" required />
+                        </div>
+                        <div>
+                            <label class="label">Headline</label>
+                            <input type="text" id="newsTitle" placeholder="Bulletin headline..." required />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label">Announcement Details</label>
+                        <textarea id="newsSummary" rows="2"
+                            placeholder="Official details for PSU students and faculty..." required></textarea>
+                    </div>
+                    <p id="newsSuccess" class="success-msg"></p>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Publish to University Homepage</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>University-Wide Audit Log</h3>
+                <div id="uniLogsList" class="logs-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

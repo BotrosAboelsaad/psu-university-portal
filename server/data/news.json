@@ -1,0 +1,23 @@
+[
+    {
+        "id": "news-1",
+        "tag": "Academic Affairs",
+        "date": "2026-12-12",
+        "title": "Semester 1 & 2 Subject Registration Opened Across All 14 PSU Faculties",
+        "summary": "Students can now verify prerequisite grades and confirm credit-hour registration through their respective faculty portal."
+    },
+    {
+        "id": "news-2",
+        "tag": "Research & Innovation",
+        "date": "2026-12-09",
+        "title": "Port Said University Annual Graduation Projects & Scientific Exhibition",
+        "summary": "Senior students in Engineering, Medicine, Pharmacy, Science, and MTIS are invited to submit faculty-verified prototypes."
+    },
+    {
+        "id": "news-3",
+        "tag": "Digital Governance",
+        "date": "2026-12-04",
+        "title": "Official PSU Student Skill & Competency Record Integration",
+        "summary": "All workshops, clinical trainings, and competitions approved by faculty supervisors are now compiled into each student's official graduation transcript."
+    }
+]

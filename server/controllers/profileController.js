@@ -1,0 +1,133 @@
+const studentRepo = require("../repositories/studentRepo");
+const courseRepo = require("../repositories/courseRepo");
+const recordRepo = require("../repositories/recordRepo");
+const faculties = require("../data/faculties.json");
+const { sanitizeUser } = require("./authController");
+
+async function getMyProfile(req, res) {
+    const user = await studentRepo.findById(req.user.id);
+    if (!user) return res.status(404).json({ error: "User not found." });
+    res.json(sanitizeUser(user));
+}
+
+async function updateMyProfile(req, res) {
+    const updated = await studentRepo.updateStudent(req.user.id, req.validatedProfile);
+    if (!updated) return res.status(404).json({ error: "User not found." });
+    res.json(sanitizeUser(updated));
+}
+
+// Faculty Dean: lists users inside their own faculty
+async function listUsersByFacultyDean(req, res) {
+    const users = await studentRepo.getUsersByFaculty(req.user.facultyId);
+    res.json(users.map(sanitizeUser));
+}
+
+// Faculty Dean: updates student academic year, semester, or past grades inside their own faculty
+async function upsertStudentGradeDean(req, res) {
+    const { code, grade, level, currentSemester } = req.body;
+    const target = await studentRepo.findById(req.params.id);
+    if (!target || target.role !== "student" || target.facultyId !== req.user.facultyId) {
+        return res.status(404).json({ error: "Student account not found in your faculty." });
+    }
+
+    const updates = {};
+    if (level !== undefined) updates.level = Number(level);
+    if (currentSemester !== undefined) updates.currentSemester = Number(currentSemester);
+
+    if (code && grade) {
+        if (!Object.prototype.hasOwnProperty.call(studentRepo.GRADE_POINTS, grade)) {
+            return res.status(400).json({ error: "Invalid letter grade." });
+        }
+        const allCourses = await courseRepo.getCoursesByFaculty(target.facultyId);
+        const courseMeta = allCourses.find((c) => c.code === code.toUpperCase());
+        if (!courseMeta) {
+            return res.status(404).json({ error: `Subject ${code} not found in ${target.facultyName}.` });
+        }
+
+        const nextGrades = [...(target.pastGrades || [])];
+        const existingIdx = nextGrades.findIndex((g) => g.code === courseMeta.code);
+        const gradeEntry = {
+            code: courseMeta.code,
+            name: courseMeta.name,
+            year: courseMeta.year,
+            semester: courseMeta.semester,
+            credits: courseMeta.credits,
+            grade
+        };
+
+        if (existingIdx === -1) nextGrades.push(gradeEntry);
+        else nextGrades[existingIdx] = gradeEntry;
+
+        updates.pastGrades = nextGrades;
+    }
+
+    const updated = await studentRepo.updateStudent(req.params.id, updates);
+
+    const dean = await studentRepo.findById(req.user.id);
+    await courseRepo.appendActivityLog({
+        facultyId: target.facultyId,
+        actorName: dean.name,
+        actorEmail: dean.email,
+        actorRole: dean.role,
+        action: "TRANSCRIPT_UPDATED",
+        details: `Updated ${updated.name}'s record (Year ${updated.level}, Sem ${updated.currentSemester}, GPA: ${updated.gpa.toFixed(2)})`
+    });
+
+    res.json(sanitizeUser(updated));
+}
+
+// University Principal: Read-Only University-Wide Oversight Dashboard
+async function getUniversityOverview(req, res) {
+    const [allUsers, allCourses, allLogs] = await Promise.all([
+        studentRepo.getAllUsers(),
+        courseRepo.getAllCourses(),
+        courseRepo.getAllActivityLogs()
+    ]);
+
+    const facultyStats = await Promise.all(
+        faculties.map(async (fac) => {
+            const facUsers = allUsers.filter((u) => u.facultyId === fac.id);
+            const students = facUsers.filter((u) => u.role === "student");
+            const professors = facUsers.filter((u) => u.role === "professor");
+            const courses = allCourses.filter((c) => c.facultyId === fac.id);
+            const records = await recordRepo.getRecordsByFaculty(fac.id);
+            const avgGpa =
+                students.length > 0
+                    ? Number(
+                        (
+                            students.reduce((sum, s) => sum + Number(s.gpa || 0), 0) / students.length
+                        ).toFixed(2)
+                    )
+                    : 0.0;
+
+            return {
+                id: fac.id,
+                name: fac.name,
+                shortName: fac.shortName,
+                deanName: fac.deanName,
+                deanEmail: fac.deanEmail,
+                studentCount: students.length,
+                professorCount: professors.length,
+                courseCount: courses.length,
+                assignedCourseCount: courses.filter((c) => Boolean(c.professorId)).length,
+                verifiedAchievements: records.filter((r) => r.status === "approved").length,
+                avgGpa
+            };
+        })
+    );
+
+    res.json({
+        facultyStats,
+        users: allUsers.map(sanitizeUser),
+        courses: allCourses,
+        logs: allLogs
+    });
+}
+
+module.exports = {
+    getMyProfile,
+    updateMyProfile,
+    listUsersByFacultyDean,
+    upsertStudentGradeDean,
+    getUniversityOverview
+};

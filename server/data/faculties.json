@@ -1,0 +1,205 @@
+[
+    {
+        "id": "eng",
+        "name": "Faculty of Engineering",
+        "shortName": "Engineering",
+        "years": 5,
+        "deanEmail": "dean.eng@psu.edu.eg",
+        "deanName": "Prof. Dr. Tarek El-Mansoury",
+        "departments": [
+            "Preparatory (General)",
+            "Electrical Engineering (Computer & Control)",
+            "Electrical Engineering (Power & Machines)",
+            "Mechanical Power Engineering",
+            "Production Engineering & Mechanical Design",
+            "Civil Engineering",
+            "Architecture & Urban Planning",
+            "Naval Architecture & Marine Engineering"
+        ]
+    },
+    {
+        "id": "med",
+        "name": "Faculty of Medicine",
+        "shortName": "Medicine",
+        "years": 5,
+        "deanEmail": "dean.med@psu.edu.eg",
+        "deanName": "Prof. Dr. Hala Abdel-Rahman",
+        "departments": [
+            "Basic Medical Sciences",
+            "Internal Medicine",
+            "General Surgery",
+            "Pediatrics",
+            "Obstetrics & Gynecology"
+        ]
+    },
+    {
+        "id": "pharm",
+        "name": "Faculty of Pharmacy",
+        "shortName": "Pharmacy",
+        "years": 5,
+        "deanEmail": "dean.pharm@psu.edu.eg",
+        "deanName": "Prof. Dr. Sherif El-Kady",
+        "departments": [
+            "Pharmaceutics & Industrial Pharmacy",
+            "Pharmacology & Toxicology",
+            "Pharmaceutical Chemistry",
+            "Clinical Pharmacy"
+        ]
+    },
+    {
+        "id": "pt",
+        "name": "Faculty of Physical Therapy",
+        "shortName": "Physical Therapy",
+        "years": 5,
+        "deanEmail": "dean.pt@psu.edu.eg",
+        "deanName": "Prof. Dr. Mona El-Sawy",
+        "departments": [
+            "Basic Sciences for Physical Therapy",
+            "Musculoskeletal Disorders",
+            "Neuromuscular Disorders",
+            "Cardiopulmonary & Geriatrics"
+        ]
+    },
+    {
+        "id": "dent",
+        "name": "Faculty of Dentistry",
+        "shortName": "Dentistry",
+        "years": 5,
+        "deanEmail": "dean.dent@psu.edu.eg",
+        "deanName": "Prof. Dr. Youssef El-Gamal",
+        "departments": [
+            "Oral & Maxillofacial Surgery",
+            "Conservative Dentistry & Endodontics",
+            "Orthodontics & Pediatric Dentistry",
+            "Oral Medicine & Periodontology"
+        ]
+    },
+    {
+        "id": "sci",
+        "name": "Faculty of Science",
+        "shortName": "Science",
+        "years": 4,
+        "deanEmail": "dean.sci@psu.edu.eg",
+        "deanName": "Prof. Dr. Magdy Hassan",
+        "departments": [
+            "Mathematics & Computer Science",
+            "Physics",
+            "Chemistry",
+            "Geology",
+            "Marine Sciences & Botany"
+        ]
+    },
+    {
+        "id": "com",
+        "name": "Faculty of Commerce",
+        "shortName": "Commerce",
+        "years": 4,
+        "deanEmail": "dean.com@psu.edu.eg",
+        "deanName": "Prof. Dr. Amr El-Shenawy",
+        "departments": [
+            "Accounting & Auditing",
+            "Business Administration",
+            "Economics & Foreign Trade",
+            "Statistics & Insurance"
+        ]
+    },
+    {
+        "id": "mtis",
+        "name": "Faculty of Management Technology & Information Systems",
+        "shortName": "Management & IS",
+        "years": 4,
+        "deanEmail": "dean.mtis@psu.edu.eg",
+        "deanName": "Prof. Dr. Nabil Fouad",
+        "departments": [
+            "Management Information Systems (MIS)",
+            "Business Analytics & Decision Support",
+            "E-Commerce & Digital Marketing",
+            "Operations & Supply Chain Technology"
+        ]
+    },
+    {
+        "id": "edu",
+        "name": "Faculty of Education",
+        "shortName": "Education",
+        "years": 4,
+        "deanEmail": "dean.edu@psu.edu.eg",
+        "deanName": "Prof. Dr. Samira Mahmoud",
+        "departments": [
+            "Curriculum & Instruction",
+            "Educational Psychology",
+            "Foundations of Education",
+            "Mathematics & Science Teaching"
+        ]
+    },
+    {
+        "id": "spedu",
+        "name": "Faculty of Specific Education",
+        "shortName": "Specific Education",
+        "years": 4,
+        "deanEmail": "dean.spedu@psu.edu.eg",
+        "deanName": "Prof. Dr. Rania Zaki",
+        "departments": [
+            "Educational Technology",
+            "Art Education",
+            "Music Education",
+            "Home Economics"
+        ]
+    },
+    {
+        "id": "arts",
+        "name": "Faculty of Arts",
+        "shortName": "Arts",
+        "years": 4,
+        "deanEmail": "dean.arts@psu.edu.eg",
+        "deanName": "Prof. Dr. Khaled Darwish",
+        "departments": [
+            "English Language & Literature",
+            "Arabic Language & Literature",
+            "History & Civilization",
+            "Geography & GIS",
+            "Media & Mass Communication"
+        ]
+    },
+    {
+        "id": "law",
+        "name": "Faculty of Law",
+        "shortName": "Law",
+        "years": 4,
+        "deanEmail": "dean.law@psu.edu.eg",
+        "deanName": "Prof. Dr. Adel Ibrahim",
+        "departments": [
+            "Public Law",
+            "Private & Civil Law",
+            "Commercial & Maritime Law",
+            "International Law"
+        ]
+    },
+    {
+        "id": "nurs",
+        "name": "Faculty of Nursing",
+        "shortName": "Nursing",
+        "years": 4,
+        "deanEmail": "dean.nurs@psu.edu.eg",
+        "deanName": "Prof. Dr. Amal El-Sayed",
+        "departments": [
+            "Medical-Surgical Nursing",
+            "Critical Care & Emergency Nursing",
+            "Pediatric & Maternal Health Nursing",
+            "Nursing Administration"
+        ]
+    },
+    {
+        "id": "phed",
+        "name": "Faculty of Physical Education",
+        "shortName": "Physical Education",
+        "years": 4,
+        "deanEmail": "dean.phed@psu.edu.eg",
+        "deanName": "Prof. Dr. Walid Sobhy",
+        "departments": [
+            "Sports Training & Kinesiology",
+            "Sports Management & Recreation",
+            "Physical Education Curricula",
+            "Sports Health Sciences"
+        ]
+    }
+]

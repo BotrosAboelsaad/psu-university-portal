@@ -1,0 +1,151 @@
+[
+  {
+    "id": "2a9c2464-0a8d-45b8-9ccc-792b185c5537",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-12T22:04:42.248Z"
+  },
+  {
+    "id": "2f45c38d-0b7f-4dbb-b52b-b48b4db4eb79",
+    "facultyId": "university",
+    "actorName": "Prof. Dr. Sherif Saleh (University Principal)",
+    "actorEmail": "president@psu.edu.eg",
+    "actorRole": "university_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Port Said University — Central Administration",
+    "timestamp": "2026-12-12T21:57:49.702Z"
+  },
+  {
+    "id": "b62ca2c6-a6fc-4555-9c46-542b30242cda",
+    "facultyId": "eng",
+    "actorName": "Mostafa Sanad",
+    "actorEmail": "mostafa12@gmail.com",
+    "actorRole": "professor",
+    "action": "SUBJECT_CLAIMED",
+    "details": "Prof. Mostafa Sanad claimed teaching assignment for ENG102 - Engineering Mechanics & Physics",
+    "timestamp": "2026-12-12T21:57:02.956Z"
+  },
+  {
+    "id": "ed7975bb-be6f-4197-a517-cf92903e441c",
+    "facultyId": "eng",
+    "actorName": "Mostafa Sanad",
+    "actorEmail": "mostafa12@gmail.com",
+    "actorRole": "professor",
+    "action": "ACCOUNT_JOINED",
+    "details": "Joined as Professor (Electrical Engineering (Computer & Control), Year 5 Reviewer)",
+    "timestamp": "2026-12-12T21:56:54.233Z"
+  },
+  {
+    "id": "59224791-1db7-4bb4-8989-1a98369cc8a8",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 5, Sem 1, GPA: 3.67)",
+    "timestamp": "2026-12-12T21:56:05.779Z"
+  },
+  {
+    "id": "ab1a7208-d4e0-4c29-94cc-33e7a9577526",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 5, Sem 1, GPA: 3.67)",
+    "timestamp": "2026-12-12T21:55:59.379Z"
+  },
+  {
+    "id": "fb4d592d-daf8-422f-bd28-6d9890f0eb75",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 5, Sem 2, GPA: 3.59)",
+    "timestamp": "2026-12-12T21:55:50.793Z"
+  },
+  {
+    "id": "5f3f9e97-632a-45b4-b186-5aa93a4789a5",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 5, Sem 1, GPA: 3.50)",
+    "timestamp": "2026-12-12T21:55:37.687Z"
+  },
+  {
+    "id": "90c516c4-5bc8-44b6-8fe2-8c8e748218ed",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-12T21:54:52.769Z"
+  },
+  {
+    "id": "bc552487-e812-4262-992d-9e9780d46584",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "SEMESTER_REGISTERED",
+    "details": "Registered 1 subjects (3 Cr): ENG501",
+    "timestamp": "2026-12-12T21:52:26.504Z"
+  },
+  {
+    "id": "9ee51e5d-f0ff-4413-9648-421c7b66bf13",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "ACCOUNT_JOINED",
+    "details": "Registered as Year 5 Student (Electrical Engineering (Computer & Control))",
+    "timestamp": "2026-12-12T21:51:47.478Z"
+  },
+  {
+    "id": "54eb2a40-ebf6-4753-8ca7-470c0c9dbea0",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-12T21:50:52.965Z"
+  },
+  {
+    "id": "0c950ed0-c148-4060-82ac-b89424ea2cb0",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Tarek El-Mansoury",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-12T21:48:14.061Z"
+  },
+  {
+    "id": "9b0ff5a8-356c-4c4f-8b49-a69182c8a612",
+    "facultyId": "university",
+    "actorName": "Prof. Dr. Sherif Saleh (University Principal)",
+    "actorEmail": "president@psu.edu.eg",
+    "actorRole": "university_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Port Said University — Central Administration",
+    "timestamp": "2026-12-12T21:46:45.301Z"
+  },
+  {
+    "id": "411b0daf-3efc-480a-bf58-c8cee8a3dd15",
+    "actorName": "karim karim",
+    "actorEmail": "whatever@gmail.com",
+    "actorRole": "professor",
+    "action": "SUBJECT_CLAIMED",
+    "details": "Prof. karim karim claimed teaching responsibility for CS415 - Distributed & Cloud Systems",
+    "timestamp": "2026-12-12T20:46:29.938Z"
+  }
+]

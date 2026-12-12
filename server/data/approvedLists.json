@@ -1,0 +1,49 @@
+{
+    "publicRoles": [
+        "student",
+        "professor"
+    ],
+    "categories": [
+        "Courses & Certifications",
+        "Training & Internships",
+        "Projects",
+        "Workshops & Events",
+        "Technical & Soft Skills",
+        "Competitions",
+        "Awards & Achievements"
+    ],
+    "skills": [
+        "JavaScript",
+        "Python",
+        "Git",
+        "HTML/CSS",
+        "Node.js",
+        "React",
+        "SQL",
+        "C#",
+        "MATLAB",
+        "Clinical Diagnostics",
+        "Financial Modeling",
+        "Scientific Research",
+        "Legal Drafting",
+        "Curriculum Design",
+        "Public Speaking",
+        "Team Leadership"
+    ],
+    "allowedDomains": [
+        "linkedin.com",
+        "github.com",
+        "behance.net",
+        "dribbble.com",
+        "kaggle.com",
+        "researchgate.net"
+    ],
+    "limits": {
+        "titleMax": 90,
+        "descriptionMax": 450,
+        "bioMax": 250,
+        "maxSkillsPerRecord": 6,
+        "imageMaxBytes": 512000,
+        "docMaxBytes": 10485760
+    }
+}
