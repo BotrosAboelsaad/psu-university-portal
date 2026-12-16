@@ -16,6 +16,19 @@ async function getCoursesByFaculty(facultyId) {
     return courses.filter((c) => c.facultyId === facultyId);
 }
 
+async function deleteCourse(code, facultyId = null) {
+    const courses = await getAllCourses();
+    const upper = code.trim().toUpperCase();
+    const idx = courses.findIndex(
+        (c) => c.code === upper && (!facultyId || c.facultyId === facultyId)
+    );
+    if (idx === -1) return null;
+
+    const [removed] = courses.splice(idx, 1);
+    await writeJson(COURSES_PATH, courses);
+    return removed;
+}
+
 async function addCourse(courseData) {
     const courses = await readJson(COURSES_PATH, []);
     const code = courseData.code.trim().toUpperCase();
@@ -175,6 +188,7 @@ async function addNewsItem({ tag, title, summary }) {
 module.exports = {
     getAllCourses,
     getCoursesByFaculty,
+    deleteCourse,
     addCourse,
     editCourse,
     assignProfessorToCourse,

@@ -44,6 +44,7 @@ export const api = {
     releaseCourse: (code) => request(`/courses/${code}/release`, { method: "POST" }),
     createCourseDean: (body) => request("/courses", { method: "POST", body: JSON.stringify(body) }),
     updateCourseDean: (code, body) => request(`/courses/${code}`, { method: "PUT", body: JSON.stringify(body) }),
+    deleteCourseDean: (code) => request(`/courses/${code}`, { method: "DELETE" }),
     getFacultyLogsDean: () => request("/courses/dean/logs"),
     getUsersDean: () => request("/profile/dean/users"),
     updateStudentAcademicDean: (id, body) =>

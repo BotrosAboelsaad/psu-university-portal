@@ -55,35 +55,61 @@ async function upsertStudentGradeDean(req, res) {
         return res.status(404).json({ error: "Student account not found in your faculty." });
     }
 
-    const updates = {};
-    if (level !== undefined) updates.level = Number(level);
-    if (currentSemester !== undefined) updates.currentSemester = Number(currentSemester);
+    const nextLevel = level !== undefined ? Number(level) : Number(target.level);
+    const nextSemester =
+        currentSemester !== undefined ? Number(currentSemester) : Number(target.currentSemester || 1);
+
+    const updates = {
+        level: nextLevel,
+        currentSemester: nextSemester
+    };
 
     if (code && grade) {
-        if (!Object.prototype.hasOwnProperty.call(studentRepo.GRADE_POINTS, grade)) {
-            return res.status(400).json({ error: "Invalid letter grade." });
+        const upperCode = code.toUpperCase();
+        let nextGrades = [...(target.pastGrades || [])];
+
+        if (grade === "REMOVE") {
+            nextGrades = nextGrades.filter((g) => g.code !== upperCode);
+            updates.pastGrades = nextGrades;
+        } else {
+            if (!Object.prototype.hasOwnProperty.call(studentRepo.GRADE_POINTS, grade)) {
+                return res.status(400).json({ error: "Invalid letter grade." });
+            }
+            const allCourses = await courseRepo.getCoursesByFaculty(target.facultyId);
+            const courseMeta = allCourses.find((c) => c.code === upperCode);
+            if (!courseMeta) {
+                return res.status(404).json({ error: `Subject ${upperCode} not found in ${target.facultyName}.` });
+            }
+            if (Number(courseMeta.year) > nextLevel) {
+                return res.status(400).json({
+                    error: `Cannot assign Year ${courseMeta.year} subject (${upperCode}) to a Year ${nextLevel} student.`
+                });
+            }
+
+            const existingIdx = nextGrades.findIndex((g) => g.code === courseMeta.code);
+            const gradeEntry = {
+                code: courseMeta.code,
+                name: courseMeta.name,
+                year: courseMeta.year,
+                semester: courseMeta.semester,
+                credits: courseMeta.credits,
+                grade
+            };
+
+            if (existingIdx === -1) nextGrades.push(gradeEntry);
+            else nextGrades[existingIdx] = gradeEntry;
+
+            updates.pastGrades = nextGrades;
+
+            // Remove from active semester registration if now graded
+            const enrollment = await courseRepo.getStudentEnrollment(target.id);
+            if (Array.isArray(enrollment.selectedCourses) && enrollment.selectedCourses.includes(upperCode)) {
+                await courseRepo.saveStudentEnrollment(
+                    target.id,
+                    enrollment.selectedCourses.filter((c) => c !== upperCode)
+                );
+            }
         }
-        const allCourses = await courseRepo.getCoursesByFaculty(target.facultyId);
-        const courseMeta = allCourses.find((c) => c.code === code.toUpperCase());
-        if (!courseMeta) {
-            return res.status(404).json({ error: `Subject ${code} not found in ${target.facultyName}.` });
-        }
-
-        const nextGrades = [...(target.pastGrades || [])];
-        const existingIdx = nextGrades.findIndex((g) => g.code === courseMeta.code);
-        const gradeEntry = {
-            code: courseMeta.code,
-            name: courseMeta.name,
-            year: courseMeta.year,
-            semester: courseMeta.semester,
-            credits: courseMeta.credits,
-            grade
-        };
-
-        if (existingIdx === -1) nextGrades.push(gradeEntry);
-        else nextGrades[existingIdx] = gradeEntry;
-
-        updates.pastGrades = nextGrades;
     }
 
     const updated = await studentRepo.updateStudent(req.params.id, updates);

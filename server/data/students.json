@@ -492,7 +492,7 @@
     "facultyId": "eng",
     "facultyName": "Faculty of Engineering",
     "department": "Electrical Engineering (Computer & Control)",
-    "level": 5,
+    "level": 4,
     "currentSemester": 1,
     "assignedLevel": null,
     "pastGrades": [
@@ -545,23 +545,23 @@
         "grade": "A-"
       },
       {
-        "code": "ENG401",
-        "name": "Digital Control Systems",
-        "year": 4,
-        "semester": 1,
-        "credits": 3,
-        "grade": "B+"
-      },
-      {
         "code": "ENG402",
         "name": "Computer Networks & Security",
         "year": 4,
         "semester": 2,
         "credits": 3,
         "grade": "A-"
+      },
+      {
+        "code": "ENG401",
+        "name": "Digital Control Systems",
+        "year": 4,
+        "semester": 1,
+        "credits": 3,
+        "grade": "C-"
       }
     ],
-    "gpa": 3.67,
+    "gpa": 3.48,
     "earnedCredits": 24,
     "passedCourses": [
       "ENG101",
@@ -570,8 +570,8 @@
       "ENG202",
       "ENG301",
       "ENG302",
-      "ENG401",
-      "ENG402"
+      "ENG402",
+      "ENG401"
     ],
     "bio": "",
     "socialLinks": {
@@ -609,5 +609,32 @@
     },
     "active": true,
     "createdAt": "2026-12-12T21:56:54.227Z"
+  },
+  {
+    "id": "2cb812e7-0700-4d09-90ae-dd0fe608a568",
+    "name": "Khaled",
+    "email": "khaled@gmail.com",
+    "passwordHash": "$2a$10$qQMDyaQN6Ne2dFiz.mFsTelUiHLUoR95xuhDVDn62HYdtmoxswYti",
+    "role": "professor",
+    "facultyId": "eng",
+    "facultyName": "Faculty of Engineering",
+    "department": "Electrical Engineering (Computer & Control)",
+    "level": null,
+    "currentSemester": null,
+    "assignedLevel": 2,
+    "avatarUrl": "/uploads/avatar-9771dd62-af06-4905-94e3-74fb2a1e0d8b.webp",
+    "pastGrades": [],
+    "gpa": null,
+    "earnedCredits": null,
+    "passedCourses": [],
+    "bio": "",
+    "socialLinks": {
+      "linkedin": "",
+      "github": "",
+      "behance": "",
+      "portfolio": ""
+    },
+    "active": true,
+    "createdAt": "2026-12-16T16:36:02.236Z"
   }
 ]

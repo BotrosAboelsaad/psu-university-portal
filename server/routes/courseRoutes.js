@@ -7,6 +7,7 @@ const {
     releaseSubjectProfessor,
     createSubjectDean,
     updateSubjectDean,
+    deleteSubjectDean,
     getFacultyLogsDean,
     publishUniversityNews
 } = require("../controllers/courseController");
@@ -28,6 +29,7 @@ router.post(
 // Faculty Dean curriculum & logs
 router.post("/", requireAuth, authorizeRoles("faculty_principal"), createSubjectDean);
 router.put("/:code", requireAuth, authorizeRoles("faculty_principal"), updateSubjectDean);
+router.delete("/:code", requireAuth, authorizeRoles("faculty_principal"), deleteSubjectDean);
 router.get("/dean/logs", requireAuth, authorizeRoles("faculty_principal"), getFacultyLogsDean);
 
 // University Principal news publishing

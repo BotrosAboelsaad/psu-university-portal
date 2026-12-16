@@ -7,7 +7,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -20,7 +20,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -33,7 +33,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -46,7 +46,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -59,7 +59,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "ENG101"
     ],
@@ -74,7 +74,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -87,7 +87,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "ENG101"
     ],
@@ -102,7 +102,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG107"
     ],
@@ -132,7 +132,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG107"
     ],
@@ -147,7 +147,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG106",
       "ENG203"
@@ -163,7 +163,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG201"
     ],
@@ -178,7 +178,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG102"
     ],
@@ -193,7 +193,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ENG102"
     ],
@@ -388,7 +388,7 @@
     "year": 1,
     "semester": 1,
     "credits": 4,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -401,7 +401,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -414,7 +414,7 @@
     "year": 1,
     "semester": 2,
     "credits": 4,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "MED101"
     ],
@@ -429,7 +429,7 @@
     "year": 2,
     "semester": 1,
     "credits": 4,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "MED102"
     ],
@@ -444,7 +444,7 @@
     "year": 2,
     "semester": 2,
     "credits": 4,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "MED201"
     ],
@@ -549,7 +549,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -562,7 +562,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "PHM101"
     ],
@@ -577,7 +577,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PHM102"
     ],
@@ -592,7 +592,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PHM201"
     ],
@@ -697,7 +697,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -710,7 +710,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "PT101"
     ],
@@ -725,7 +725,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PT102"
     ],
@@ -740,7 +740,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PT201"
     ],
@@ -845,7 +845,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -858,7 +858,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "DNT101"
     ],
@@ -873,7 +873,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "DNT102"
     ],
@@ -888,7 +888,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "DNT201"
     ],
@@ -993,7 +993,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1006,7 +1006,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1019,7 +1019,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "SCI101"
     ],
@@ -1034,7 +1034,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "SCI101"
     ],
@@ -1109,7 +1109,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1122,7 +1122,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1135,7 +1135,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "COM101"
     ],
@@ -1150,7 +1150,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "COM102"
     ],
@@ -1225,7 +1225,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1238,7 +1238,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "MIS101"
     ],
@@ -1253,7 +1253,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "MIS102"
     ],
@@ -1268,7 +1268,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "MIS201"
     ],
@@ -1343,7 +1343,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1356,7 +1356,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1369,7 +1369,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "EDU102"
     ],
@@ -1384,7 +1384,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "EDU101"
     ],
@@ -1459,7 +1459,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1472,7 +1472,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "SPE101"
     ],
@@ -1487,7 +1487,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "SPE102"
     ],
@@ -1502,7 +1502,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "SPE201"
     ],
@@ -1577,7 +1577,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1590,7 +1590,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1603,7 +1603,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ART101"
     ],
@@ -1618,7 +1618,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "ART201"
     ],
@@ -1693,7 +1693,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1706,7 +1706,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "LAW101"
     ],
@@ -1721,7 +1721,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "LAW101"
     ],
@@ -1736,7 +1736,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "LAW102"
     ],
@@ -1811,7 +1811,7 @@
     "year": 1,
     "semester": 1,
     "credits": 4,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1824,7 +1824,7 @@
     "year": 1,
     "semester": 2,
     "credits": 4,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [
       "NUR101"
     ],
@@ -1839,7 +1839,7 @@
     "year": 2,
     "semester": 1,
     "credits": 4,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "NUR102"
     ],
@@ -1854,7 +1854,7 @@
     "year": 2,
     "semester": 2,
     "credits": 4,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "NUR201"
     ],
@@ -1929,7 +1929,7 @@
     "year": 1,
     "semester": 1,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1942,7 +1942,7 @@
     "year": 1,
     "semester": 2,
     "credits": 3,
-    "minGpa": 0.0,
+    "minGpa": 0,
     "prerequisites": [],
     "professorId": null,
     "professorName": null
@@ -1955,7 +1955,7 @@
     "year": 2,
     "semester": 1,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PHE101"
     ],
@@ -1970,7 +1970,7 @@
     "year": 2,
     "semester": 2,
     "credits": 3,
-    "minGpa": 2.0,
+    "minGpa": 2,
     "prerequisites": [
       "PHE102"
     ],

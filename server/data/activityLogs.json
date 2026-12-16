@@ -1,5 +1,75 @@
 [
   {
+    "id": "7639ff5c-6ba3-4b16-95fa-dceee421e46d",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "SUBJECT_EDITED",
+    "details": "Edited ENG503: \"Embedded Real-Time Systems\" (3 Cr, Year 5 Sem 1)",
+    "timestamp": "2026-12-16T18:48:10.069Z"
+  },
+  {
+    "id": "b4a247b5-7429-4ee1-a66b-1b68099f6a28",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 4, Sem 1, GPA: 3.48)",
+    "timestamp": "2026-12-16T18:47:33.524Z"
+  },
+  {
+    "id": "80f8e71d-747a-46de-b9d9-ee91fa7e213c",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "TRANSCRIPT_UPDATED",
+    "details": "Updated Botros Aboelsaad's record (Year 4, Sem 1, GPA: 3.73)",
+    "timestamp": "2026-12-16T18:47:23.958Z"
+  },
+  {
+    "id": "6bb9d03b-1660-4a78-a044-85dd5ad262bd",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "SUBJECT_EDITED",
+    "details": "Edited ENG205: \"Digital Logic Design\" (3 Cr, Year 2 Sem 1)",
+    "timestamp": "2026-12-16T18:46:46.389Z"
+  },
+  {
+    "id": "e3652688-04e3-4f2e-ae10-d9ca352eb5b3",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T18:40:25.383Z"
+  },
+  {
+    "id": "7e26ad2d-d01f-4c1b-8565-1af74402c3ef",
+    "facultyId": "eng",
+    "actorName": "Khaled",
+    "actorEmail": "khaled@gmail.com",
+    "actorRole": "professor",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T16:36:51.789Z"
+  },
+  {
+    "id": "587341ca-0cbd-475d-85b1-7b576bbd8894",
+    "facultyId": "eng",
+    "actorName": "Khaled",
+    "actorEmail": "khaled@gmail.com",
+    "actorRole": "professor",
+    "action": "ACCOUNT_JOINED",
+    "details": "Joined as Professor (Electrical Engineering (Computer & Control), Year 2 Reviewer)",
+    "timestamp": "2026-12-16T16:36:02.248Z"
+  },
+  {
     "id": "cf7f4d47-d75c-45b4-af1f-e6d5f60e0b60",
     "facultyId": "eng",
     "actorName": "Botros Aboelsaad",

@@ -6,6 +6,13 @@ function escapeHtml(str = "") {
     .replaceAll('"', "&quot;");
 }
 
+const GRADE_POINTS = {
+  "A+": 4.0, "A": 4.0, "A-": 3.7,
+  "B+": 3.3, "B": 3.0, "B-": 2.7,
+  "C+": 2.3, "C": 2.0, "C-": 1.7,
+  "D+": 1.3, "D": 1.0, "F": 0.0
+};
+
 export function openAttachmentModal(url, type, name) {
   const modal = document.getElementById("attachmentModal");
   document.getElementById("modalFileTitle").textContent = name || "Supporting Evidence";
@@ -114,36 +121,41 @@ export function renderFacultyPreviewDrawer(faculty, courses) {
   drawer.classList.remove("hidden");
 }
 
+function syncAvatarSlot(boxId, imgId, initialsId, user, initials) {
+  const box = document.getElementById(boxId);
+  const img = document.getElementById(imgId);
+  const initSpan = document.getElementById(initialsId);
+  if (!img || !initSpan) return;
+
+  initSpan.textContent = initials || "PSU";
+  if (user.avatarUrl) {
+    const srcWithBust = `${user.avatarUrl}?v=${Date.now()}`;
+    img.src = srcWithBust;
+    img.classList.remove("hidden");
+    initSpan.classList.add("hidden");
+    if (box) box.onclick = () => openAttachmentModal(user.avatarUrl, "image", `${user.name} — Profile Picture`);
+  } else {
+    img.classList.add("hidden");
+    initSpan.classList.remove("hidden");
+    if (box) box.onclick = null;
+  }
+}
+
 export function renderProfile(user) {
   document.getElementById("navFacultyChip").textContent = user.facultyName;
   document.getElementById("profileName").textContent = user.name;
   document.getElementById("profileDeptText").textContent = `${user.facultyName} — ${user.department || ""}`;
   document.getElementById("profileEmail").textContent = user.email;
 
-  // Render avatar (or user initials) in the top navbar for every role
-  const navBox = document.getElementById("navAvatarBox");
-  const navImg = document.getElementById("navAvatarImg");
-  const navInit = document.getElementById("navAvatarInitials");
-  if (navImg && navInit) {
-    const initials = (user.name || "PSU")
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((p) => p[0].toUpperCase())
-      .join("");
-    navInit.textContent = initials || "PSU";
+  const initials = (user.name || "PSU")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0].toUpperCase())
+    .join("");
 
-    if (user.avatarUrl) {
-      navImg.src = `${user.avatarUrl}?v=${Date.now()}`;
-      navImg.classList.remove("hidden");
-      navInit.classList.add("hidden");
-      if (navBox) navBox.onclick = () => openAttachmentModal(user.avatarUrl, "image", `${user.name} — Profile Picture`);
-    } else {
-      navImg.classList.add("hidden");
-      navInit.classList.remove("hidden");
-      if (navBox) navBox.onclick = null;
-    }
-  }
+  syncAvatarSlot("navAvatarBox", "navAvatarImg", "navAvatarInitials", user, initials);
+  syncAvatarSlot("profileAvatarBox", "profileAvatarImg", "profileAvatarInitials", user, initials);
 
   const roleLabels = {
     university_principal: "UNIVERSITY PRINCIPAL (READ-ONLY OVERSIGHT)",
@@ -187,20 +199,59 @@ export function renderStudentOfficialReport(student, catalogData, records) {
   const enrolledCourses = (catalogData.courses || []).filter((c) => c.selected);
   const pastGrades = student.pastGrades || [];
 
-  const pastRows = pastGrades.length
-    ? pastGrades
-      .map(
-        (g) => `
-        <tr>
-          <td><strong>${escapeHtml(g.code)}</strong></td>
-          <td>${escapeHtml(g.name)}</td>
-          <td>Year ${g.year} / Sem ${g.semester}</td>
-          <td>${g.credits} Cr</td>
-          <td><span class="badge badge-navy">${escapeHtml(g.grade)}</span></td>
-        </tr>`
-      )
+  const byYear = new Map();
+  pastGrades.forEach((g) => {
+    const yr = Number(g.year || 1);
+    if (!byYear.has(yr)) byYear.set(yr, []);
+    byYear.get(yr).push(g);
+  });
+
+  const sortedYears = [...byYear.keys()].sort((a, b) => a - b);
+
+  const yearClassifiedHtml = sortedYears.length
+    ? sortedYears
+      .map((yr) => {
+        const items = byYear.get(yr).sort((a, b) => Number(a.semester) - Number(b.semester));
+        let yrCredits = 0;
+        let yrPoints = 0;
+        items.forEach((g) => {
+          const cr = Number(g.credits || 3);
+          const pts = GRADE_POINTS[g.grade] ?? 0;
+          yrCredits += cr;
+          yrPoints += pts * cr;
+        });
+        const yrGpa = yrCredits > 0 ? (yrPoints / yrCredits).toFixed(2) : "0.00";
+
+        return `
+            <div class="year-result-card">
+              <div class="year-result-header">
+                <strong>Academic Year ${yr} Results (${items.length} Subjects)</strong>
+                <div class="actions">
+                  <span class="badge badge-navy">${yrCredits} Earned Cr</span>
+                  <span class="badge badge-green">Year ${yr} GPA: ${yrGpa}</span>
+                </div>
+              </div>
+              <table class="report-table" style="margin:0;">
+                <thead><tr><th>Code</th><th>Subject Name</th><th>Semester</th><th>Credits</th><th>Grade</th></tr></thead>
+                <tbody>
+                  ${items
+            .map(
+              (g) => `
+                    <tr>
+                      <td><strong>${escapeHtml(g.code)}</strong></td>
+                      <td>${escapeHtml(g.name)}</td>
+                      <td>Semester ${g.semester}</td>
+                      <td>${g.credits} Cr</td>
+                      <td><span class="badge ${g.grade === "F" ? "badge-red" : "badge-navy"}">${escapeHtml(g.grade)}</span></td>
+                    </tr>`
+            )
+            .join("")}
+                </tbody>
+              </table>
+            </div>`;
+      })
       .join("")
-    : `<tr><td colspan="5" class="muted">No past-year grades recorded yet (First-Year Entry).</td></tr>`;
+    : `<p class="muted" style="margin:0.5rem 0 1rem;">No past-year grades recorded yet (First-Year Entry or awaiting Dean grade entry).</p>`;
 
   const enrolledRows = enrolledCourses.length
     ? enrolledCourses
@@ -253,11 +304,8 @@ export function renderStudentOfficialReport(student, catalogData, records) {
         <tbody>${enrolledRows}</tbody>
       </table>
 
-      <h4>2. Past Years Academic Transcript</h4>
-      <table class="report-table">
-        <thead><tr><th>Code</th><th>Subject Name</th><th>Term</th><th>Credits</th><th>Grade</th></tr></thead>
-        <tbody>${pastRows}</tbody>
-      </table>
+      <h4 style="margin-bottom:0.6rem;">2. Year-by-Year Classified Academic Results</h4>
+      ${yearClassifiedHtml}
 
       <h4>3. Faculty-Verified Extracurricular &amp; Skill Portfolio</h4>
       <table class="report-table">
@@ -474,9 +522,10 @@ export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
             <td class="actions">
               <button class="btn btn-outline admin-edit-sub" data-code="${c.code}">Edit</button>
               ${c.professorId
-            ? `<button class="btn btn-danger admin-unassign-sub" data-code="${c.code}">Unassign Prof</button>`
+            ? `<button class="btn btn-outline admin-unassign-sub" data-code="${c.code}">Unassign Prof</button>`
             : ""
           }
+              <button class="btn btn-danger admin-del-sub" data-code="${c.code}">Delete</button>
             </td>
           </tr>`
       )
@@ -494,12 +543,38 @@ export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
   currContainer.querySelectorAll(".admin-unassign-sub").forEach((b) =>
     b.addEventListener("click", () => handlers.onUnassignProfessor(b.dataset.code))
   );
+  currContainer.querySelectorAll(".admin-del-sub").forEach((b) =>
+    b.addEventListener("click", () => handlers.onDeleteSubject(b.dataset.code))
+  );
+
+  const buildEligibleCourseOptions = (studentDept, maxYear) => {
+    const eligible = courses.filter(
+      (c) =>
+        Number(c.year) <= Number(maxYear) &&
+        (!c.department || c.department === "All" || c.department === studentDept)
+    );
+
+    let html = `<option value="">-- Select Eligible Subject (Yr 1–${maxYear}) --</option>`;
+    for (let y = 1; y <= Number(maxYear); y++) {
+      const yrCourses = eligible.filter((c) => Number(c.year) === y);
+      if (yrCourses.length) {
+        html += `<optgroup label="Academic Year ${y}">`;
+        html += yrCourses
+          .map((c) => `<option value="${c.code}">${c.code} — ${escapeHtml(c.name)} (Sem ${c.semester})</option>`)
+          .join("");
+        html += `</optgroup>`;
+      }
+    }
+    return html;
+  };
 
   const usersContainer = document.getElementById("adminUsersList");
-  const courseOptions = courses.map((c) => `<option value="${c.code}">${c.code} (${c.name})</option>`).join("");
-  const gradeOptions = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "F"]
-    .map((g) => `<option value="${g}">${g}</option>`)
-    .join("");
+  const gradeOptions = [
+    ...["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "F"].map(
+      (g) => `<option value="${g}">${g}</option>`
+    ),
+    `<option value="REMOVE">✕ Remove Grade</option>`
+  ].join("");
 
   const yearOptsHtml = (selectedYr) => {
     let html = "";
@@ -528,21 +603,30 @@ export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
             <div class="muted">Completed: ${(u.pastGrades || []).map((g) => `${g.code}(${g.grade})`).join(", ") || "None"}</div>
           </div>
           <div class="actions">
-            <select class="adm-yr" data-id="${u.id}" style="width:95px;">${yearOptsHtml(u.level)}</select>
+            <select class="adm-yr" data-id="${u.id}" data-dept="${escapeHtml(u.department)}" style="width:95px;">${yearOptsHtml(u.level)}</select>
             <select class="adm-sem" data-id="${u.id}" style="width:90px;">
               <option value="1" ${(u.currentSemester || 1) === 1 ? "selected" : ""}>Sem 1</option>
               <option value="2" ${u.currentSemester === 2 ? "selected" : ""}>Sem 2</option>
             </select>
-            <select class="adm-sub" data-id="${u.id}" style="width:170px;">
-              <option value="">-- Add Past Grade --</option>
-              ${courseOptions}
+            <select class="adm-sub" data-id="${u.id}" style="width:230px;">
+              ${buildEligibleCourseOptions(u.department, u.level)}
             </select>
-            <select class="adm-grd" data-id="${u.id}" style="width:75px;">${gradeOptions}</select>
+            <select class="adm-grd" data-id="${u.id}" style="width:110px;">${gradeOptions}</select>
             <button class="btn btn-primary adm-save-grade" data-id="${u.id}">Update</button>
           </div>
         </div>`;
     })
     .join("");
+
+  usersContainer.querySelectorAll(".adm-yr").forEach((yrSel) =>
+    yrSel.addEventListener("change", () => {
+      const id = yrSel.dataset.id;
+      const subSel = usersContainer.querySelector(`.adm-sub[data-id="${id}"]`);
+      if (subSel) {
+        subSel.innerHTML = buildEligibleCourseOptions(yrSel.dataset.dept, yrSel.value);
+      }
+    })
+  );
 
   usersContainer.querySelectorAll(".adm-save-grade").forEach((btn) =>
     btn.addEventListener("click", () => {

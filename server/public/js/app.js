@@ -272,6 +272,7 @@ async function refreshDeanWorkspace() {
     applyReviewYearFilter();
     ui.renderDeanPanel(facultyObj, catalog.courses, users, logs, {
         onStartEditSubject: startEditSubjectDean,
+        onDeleteSubject: handleDeleteSubjectDean,
         onUnassignProfessor: handleReleaseSubject,
         onUpdateStudentAcademic: handleDeanTranscriptUpdate
     });
@@ -611,7 +612,7 @@ async function handleProfessorDecision(recordId, decision, reviewNote) {
     }
 }
 
-// Faculty Dean Subject Creation & Editing
+// Faculty Dean Subject Creation, Editing & Deletion
 function startEditSubjectDean(course) {
     document.getElementById("editSubjectMode").value = "edit";
     document.getElementById("adminSubjectFormTitle").textContent = `Edit Subject: ${course.code}`;
@@ -628,6 +629,19 @@ function startEditSubjectDean(course) {
     document.getElementById("saveSubjectBtn").textContent = "Save Subject Changes";
     document.getElementById("cancelEditSubjectBtn")?.classList.remove("hidden");
     document.getElementById("adminSubjectForm")?.scrollIntoView({ behavior: "smooth" });
+}
+
+async function handleDeleteSubjectDean(code) {
+    if (!confirm(`Delete subject ${code} permanently? This will also recalculate affected student GPAs.`)) return;
+    document.getElementById("adminSubError").textContent = "";
+    document.getElementById("adminSubSuccess").textContent = "";
+    try {
+        await api.deleteCourseDean(code);
+        document.getElementById("adminSubSuccess").textContent = `Deleted ${code} and synced student GPAs.`;
+        await refreshDeanWorkspace();
+    } catch (err) {
+        document.getElementById("adminSubError").textContent = err.message;
+    }
 }
 
 function resetDeanSubjectForm() {
@@ -666,7 +680,7 @@ on("adminSubjectForm", "submit", async (e) => {
     try {
         if (mode === "edit") {
             await api.updateCourseDean(code, payload);
-            document.getElementById("adminSubSuccess").textContent = `Updated ${code} successfully.`;
+            document.getElementById("adminSubSuccess").textContent = `Updated ${code} and synced student GPAs.`;
         } else {
             await api.createCourseDean(payload);
             document.getElementById("adminSubSuccess").textContent = `Added ${code} to faculty curriculum.`;

@@ -1,6 +1,62 @@
 const courseRepo = require("../repositories/courseRepo");
 const studentRepo = require("../repositories/studentRepo");
 
+async function syncFacultyStudentsAfterCourseChange(facultyId, updatedCourse, deletedCode = null) {
+    const users = await studentRepo.getUsersByFaculty(facultyId);
+    const students = users.filter((u) => u.role === "student");
+
+    for (const stu of students) {
+        let changed = false;
+        let nextPastGrades = [...(stu.pastGrades || [])];
+        const enrollment = await courseRepo.getStudentEnrollment(stu.id);
+        let nextSelected = [...(enrollment.selectedCourses || [])];
+        let enrollmentChanged = false;
+
+        if (deletedCode) {
+            const filteredGrades = nextPastGrades.filter((g) => g.code !== deletedCode);
+            if (filteredGrades.length !== nextPastGrades.length) {
+                nextPastGrades = filteredGrades;
+                changed = true;
+            }
+            const filteredSel = nextSelected.filter((c) => c !== deletedCode);
+            if (filteredSel.length !== nextSelected.length) {
+                nextSelected = filteredSel;
+                enrollmentChanged = true;
+            }
+        } else if (updatedCourse) {
+            nextPastGrades = nextPastGrades.map((g) => {
+                if (g.code === updatedCourse.code) {
+                    changed = true;
+                    return {
+                        ...g,
+                        name: updatedCourse.name,
+                        year: Number(updatedCourse.year),
+                        semester: Number(updatedCourse.semester),
+                        credits: Number(updatedCourse.credits)
+                    };
+                }
+                return g;
+            });
+
+            if (
+                nextSelected.includes(updatedCourse.code) &&
+                (Number(updatedCourse.year) !== Number(stu.level) ||
+                    Number(updatedCourse.semester) !== Number(stu.currentSemester || 1))
+            ) {
+                nextSelected = nextSelected.filter((c) => c !== updatedCourse.code);
+                enrollmentChanged = true;
+            }
+        }
+
+        if (changed) {
+            await studentRepo.updateStudent(stu.id, { pastGrades: nextPastGrades });
+        }
+        if (enrollmentChanged) {
+            await courseRepo.saveStudentEnrollment(stu.id, nextSelected);
+        }
+    }
+}
+
 async function getCourseCatalog(req, res) {
     const user = await studentRepo.findById(req.user.id);
 
@@ -199,6 +255,8 @@ async function updateSubjectDean(req, res) {
     const updated = await courseRepo.editCourse(req.params.code, facultyId, req.body);
     if (!updated) return res.status(404).json({ error: "Subject not found in your faculty." });
 
+    await syncFacultyStudentsAfterCourseChange(facultyId, updated, null);
+
     const dean = await studentRepo.findById(req.user.id);
     await courseRepo.appendActivityLog({
         facultyId,
@@ -210,6 +268,27 @@ async function updateSubjectDean(req, res) {
     });
 
     res.json(updated);
+}
+
+async function deleteSubjectDean(req, res) {
+    const facultyId = req.user.facultyId;
+    const code = req.params.code.trim().toUpperCase();
+    const removed = await courseRepo.deleteCourse(code, facultyId);
+    if (!removed) return res.status(404).json({ error: `Subject ${code} not found in your faculty.` });
+
+    await syncFacultyStudentsAfterCourseChange(facultyId, null, code);
+
+    const dean = await studentRepo.findById(req.user.id);
+    await courseRepo.appendActivityLog({
+        facultyId,
+        actorName: dean.name,
+        actorEmail: dean.email,
+        actorRole: dean.role,
+        action: "SUBJECT_DELETED",
+        details: `Deleted subject ${code} (${removed.name}) and synced student transcripts`
+    });
+
+    res.json({ message: `Deleted ${code} and recalculated affected student GPAs.` });
 }
 
 async function getFacultyLogsDean(req, res) {
@@ -244,6 +323,7 @@ module.exports = {
     releaseSubjectProfessor,
     createSubjectDean,
     updateSubjectDean,
+    deleteSubjectDean,
     getFacultyLogsDean,
     publishUniversityNews
 };
