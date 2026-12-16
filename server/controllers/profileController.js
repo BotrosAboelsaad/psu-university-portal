@@ -1,25 +1,50 @@
+const fs = require("fs/promises");
+const path = require("path");
 const studentRepo = require("../repositories/studentRepo");
 const courseRepo = require("../repositories/courseRepo");
 const recordRepo = require("../repositories/recordRepo");
 const faculties = require("../data/faculties.json");
 const { sanitizeUser } = require("./authController");
+const { UPLOADS_DIR } = require("../middleware/uploadMiddleware");
+
+function withAvatar(user) {
+    return {
+        ...sanitizeUser(user),
+        avatarUrl: user.avatarUrl || null
+    };
+}
+
+async function uploadAvatar(req, res) {
+    const existing = await studentRepo.findById(req.user.id);
+    if (!existing) return res.status(404).json({ error: "User not found." });
+
+    if (existing.avatarUrl) {
+        const oldFile = path.join(UPLOADS_DIR, path.basename(existing.avatarUrl));
+        await fs.unlink(oldFile).catch(() => { });
+    }
+
+    const updated = await studentRepo.updateStudent(req.user.id, {
+        avatarUrl: req.uploadedAvatarUrl
+    });
+    res.json(withAvatar(updated));
+}
 
 async function getMyProfile(req, res) {
     const user = await studentRepo.findById(req.user.id);
     if (!user) return res.status(404).json({ error: "User not found." });
-    res.json(sanitizeUser(user));
+    res.json(withAvatar(user));
 }
 
 async function updateMyProfile(req, res) {
     const updated = await studentRepo.updateStudent(req.user.id, req.validatedProfile);
     if (!updated) return res.status(404).json({ error: "User not found." });
-    res.json(sanitizeUser(updated));
+    res.json(withAvatar(updated));
 }
 
 // Faculty Dean: lists users inside their own faculty
 async function listUsersByFacultyDean(req, res) {
     const users = await studentRepo.getUsersByFaculty(req.user.facultyId);
-    res.json(users.map(sanitizeUser));
+    res.json(users.map(withAvatar));
 }
 
 // Faculty Dean: updates student academic year, semester, or past grades inside their own faculty
@@ -73,7 +98,7 @@ async function upsertStudentGradeDean(req, res) {
         details: `Updated ${updated.name}'s record (Year ${updated.level}, Sem ${updated.currentSemester}, GPA: ${updated.gpa.toFixed(2)})`
     });
 
-    res.json(sanitizeUser(updated));
+    res.json(withAvatar(updated));
 }
 
 // University Principal: Read-Only University-Wide Oversight Dashboard
@@ -118,7 +143,7 @@ async function getUniversityOverview(req, res) {
 
     res.json({
         facultyStats,
-        users: allUsers.map(sanitizeUser),
+        users: allUsers.map(withAvatar),
         courses: allCourses,
         logs: allLogs
     });
@@ -127,6 +152,7 @@ async function getUniversityOverview(req, res) {
 module.exports = {
     getMyProfile,
     updateMyProfile,
+    uploadAvatar,
     listUsersByFacultyDean,
     upsertStudentGradeDean,
     getUniversityOverview

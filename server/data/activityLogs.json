@@ -1,5 +1,125 @@
 [
   {
+    "id": "cf7f4d47-d75c-45b4-af1f-e6d5f60e0b60",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T16:12:14.394Z"
+  },
+  {
+    "id": "4ec7bce6-fe28-43e3-8499-2639497e3ffb",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T16:08:56.305Z"
+  },
+  {
+    "id": "c4cd95ef-194f-479d-b001-1e09cfa76f00",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T16:02:25.778Z"
+  },
+  {
+    "id": "84243d87-b62a-4d5e-9376-512531d8f67d",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-16T15:37:51.070Z"
+  },
+  {
+    "id": "eecf026b-62e0-4d26-8acf-7d268c6df28a",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-13T00:24:27.978Z"
+  },
+  {
+    "id": "7acda64d-199b-4093-a5cb-6d12a7870d8f",
+    "facultyId": "eng",
+    "actorName": "Mostafa Sanad",
+    "actorEmail": "mostafa12@gmail.com",
+    "actorRole": "professor",
+    "action": "SUBJECT_CLAIMED",
+    "details": "Prof. Mostafa Sanad claimed teaching assignment for ENG102 - Engineering Mechanics & Physics",
+    "timestamp": "2026-12-13T00:15:25.815Z"
+  },
+  {
+    "id": "c6faa030-09c6-4793-bbb2-d1407c9560d5",
+    "facultyId": "eng",
+    "actorName": "Mostafa Sanad",
+    "actorEmail": "mostafa12@gmail.com",
+    "actorRole": "professor",
+    "action": "SUBJECT_RELEASED",
+    "details": "Mostafa Sanad released teaching assignment for ENG102 - Engineering Mechanics & Physics",
+    "timestamp": "2026-12-13T00:15:22.084Z"
+  },
+  {
+    "id": "c69969f3-c416-4dc7-a59c-8f53b64c0c2c",
+    "facultyId": "eng",
+    "actorName": "Mostafa Sanad",
+    "actorEmail": "mostafa12@gmail.com",
+    "actorRole": "professor",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-13T00:14:43.405Z"
+  },
+  {
+    "id": "735b823f-c56c-41ab-9c2f-b78b26dee0fd",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-13T00:12:45.283Z"
+  },
+  {
+    "id": "8db52a37-3568-4be7-9d28-116abc9d1103",
+    "facultyId": "eng",
+    "actorName": "Prof. Dr. Taha",
+    "actorEmail": "dean.eng@psu.edu.eg",
+    "actorRole": "faculty_principal",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-13T00:11:51.491Z"
+  },
+  {
+    "id": "5314ad03-25f3-457a-8d29-d200a86a645d",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-13T00:08:08.997Z"
+  },
+  {
+    "id": "5a0aa992-0742-4290-9af5-8f093e14df4f",
+    "facultyId": "eng",
+    "actorName": "Botros Aboelsaad",
+    "actorEmail": "botrossaad12@gmail.com",
+    "actorRole": "student",
+    "action": "PORTAL_LOGIN",
+    "details": "Signed into Faculty of Engineering",
+    "timestamp": "2026-12-12T23:51:54.753Z"
+  },
+  {
     "id": "2a9c2464-0a8d-45b8-9ccc-792b185c5537",
     "facultyId": "eng",
     "actorName": "Botros Aboelsaad",

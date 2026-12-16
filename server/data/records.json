@@ -47,7 +47,7 @@
     "createdAt": "2026-12-12T20:45:08.296Z"
   },
   {
-    "id": "bf3d3641-6fae-4506-bbf7-f78850efe3bf",
+    "id": "ee5fd893-2b5a-43f6-9dc4-874d3ae5f203",
     "facultyId": "eng",
     "facultyName": "Faculty of Engineering",
     "department": "Electrical Engineering (Computer & Control)",
@@ -55,20 +55,21 @@
     "studentName": "Botros Aboelsaad",
     "studentLevel": 5,
     "category": "Courses & Certifications",
-    "title": "Web Development Project",
-    "description": "A Little Experience on the AI-World Testing How AI would handle the websites",
+    "title": "eflwed[plqw[p;qwdwq",
+    "description": "",
     "skills": [
       "JavaScript",
       "HTML/CSS",
-      "Node.js"
+      "Node.js",
+      "React"
     ],
     "date": "2026-12-12",
-    "attachmentUrl": "/uploads/da718f20-fca2-4410-b7da-704082c49f37.webp",
+    "attachmentUrl": "/uploads/c1372469-aca2-40bf-8c25-fa72224a3f65.webp",
     "attachmentType": "image",
-    "attachmentName": "Youth Welcome in the Church.png",
-    "status": "approved",
-    "reviewNote": "Good , Thumbs Up keep the Hard Work.",
+    "attachmentName": "ID college.jpg",
+    "status": "rejected",
+    "reviewNote": "",
     "reviewedBy": "Prof. Dr. Taha",
-    "createdAt": "2026-12-12T21:53:46.575Z"
+    "createdAt": "2026-12-12T23:52:23.022Z"
   }
 ]

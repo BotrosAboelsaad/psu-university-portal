@@ -1,34 +1,74 @@
 function escapeHtml(str = "") {
-    return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+export function openAttachmentModal(url, type, name) {
+  const modal = document.getElementById("attachmentModal");
+  document.getElementById("modalFileTitle").textContent = name || "Supporting Evidence";
+  document.getElementById("modalOpenTabBtn").href = url;
+  const body = document.getElementById("modalBody");
+
+  body.innerHTML =
+    type === "image"
+      ? `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" />`
+      : `<iframe src="${escapeHtml(url)}" title="${escapeHtml(name)}"></iframe>`;
+
+  modal.classList.remove("hidden");
+}
+
+function renderAttachmentHtml(rec) {
+  if (!rec.attachmentUrl) return "";
+  const safeUrl = escapeHtml(rec.attachmentUrl);
+  const safeName = escapeHtml(rec.attachmentName || "Attached Proof");
+
+  if (rec.attachmentType === "image") {
+    return `
+      <div class="attachment-trigger" data-url="${safeUrl}" data-type="image" data-name="${safeName}" title="Click to enlarge image">
+        <img src="${safeUrl}" alt="${safeName}" />
+      </div>`;
+  }
+  return `
+    <div class="attachment-trigger" data-url="${safeUrl}" data-type="pdf" data-name="${safeName}" title="Click to preview PDF">
+      <div class="pdf-card-preview">
+        <span>📄 ${safeName}</span>
+        <span>Preview PDF ↗</span>
+      </div>
+    </div>`;
+}
+
+function renderStatusBadge(status) {
+  if (status === "approved") return `<span class="badge badge-green">✓ Verified</span>`;
+  if (status === "rejected") return `<span class="badge badge-red">✕ Rejected</span>`;
+  return `<span class="badge badge-gold">⏳ Pending Review</span>`;
 }
 
 export function renderLandingShowcase(config, onSelectFacultyPreview) {
-    document.getElementById("heroCoursesCount").textContent = `${(config.publicCourses || []).length}+`;
+  document.getElementById("heroCoursesCount").textContent = `${(config.publicCourses || []).length}+`;
 
-    const facGrid = document.getElementById("facultiesGrid");
-    facGrid.innerHTML = config.faculties
-        .map(
-            (f) => `
+  const facGrid = document.getElementById("facultiesGrid");
+  facGrid.innerHTML = config.faculties
+    .map(
+      (f) => `
       <div class="faculty-tile" data-fac="${f.id}">
         <span class="badge badge-navy">${f.years} Academic Years</span>
         <h4>${escapeHtml(f.name)}</h4>
         <p class="muted">${f.departments.length} Departments • View Curriculum &rarr;</p>
       </div>`
-        )
-        .join("");
+    )
+    .join("");
 
-    facGrid.querySelectorAll(".faculty-tile").forEach((tile) =>
-        tile.addEventListener("click", () => onSelectFacultyPreview(tile.dataset.fac))
-    );
+  facGrid.querySelectorAll(".faculty-tile").forEach((tile) =>
+    tile.addEventListener("click", () => onSelectFacultyPreview(tile.dataset.fac))
+  );
 
-    const newsGrid = document.getElementById("newsGrid");
-    newsGrid.innerHTML = (config.news || [])
-        .map(
-            (n) => `
+  const newsGrid = document.getElementById("newsGrid");
+  newsGrid.innerHTML = (config.news || [])
+    .map(
+      (n) => `
       <article class="news-card">
         <div class="role-row">
           <span class="badge badge-emerald">${escapeHtml(n.tag)}</span>
@@ -37,110 +77,120 @@ export function renderLandingShowcase(config, onSelectFacultyPreview) {
         <h4>${escapeHtml(n.title)}</h4>
         <p class="muted">${escapeHtml(n.summary)}</p>
       </article>`
-        )
-        .join("");
+    )
+    .join("");
 }
 
 export function renderFacultyPreviewDrawer(faculty, courses) {
-    const drawer = document.getElementById("facultyPreviewBox");
-    document.getElementById("previewFacultyTitle").textContent = `${faculty.name} — Port Said University`;
-    document.getElementById("previewFacultyMeta").textContent =
-        `Program Duration: ${faculty.years} Years • Faculty Dean Office: ${faculty.deanEmail}`;
+  const drawer = document.getElementById("facultyPreviewBox");
+  document.getElementById("previewFacultyTitle").textContent = `${faculty.name} — Port Said University`;
+  document.getElementById("previewFacultyMeta").textContent =
+    `Program Duration: ${faculty.years} Years • Faculty Dean Office: ${faculty.deanEmail}`;
 
-    document.getElementById("previewDepartments").innerHTML = faculty.departments
-        .map((d) => `<span class="tag">${escapeHtml(d)}</span>`)
-        .join("");
+  document.getElementById("previewDepartments").innerHTML = faculty.departments
+    .map((d) => `<span class="tag">${escapeHtml(d)}</span>`)
+    .join("");
 
-    const rows = courses.length
-        ? courses
-            .map(
-                (c) => `
+  const rows = courses.length
+    ? courses
+      .map(
+        (c) => `
         <tr>
           <td><strong>${escapeHtml(c.code)}</strong></td>
           <td>${escapeHtml(c.name)}</td>
           <td>Year ${c.year} / Sem ${c.semester}</td>
           <td>${c.credits} Cr</td>
         </tr>`
-            )
-            .join("")
-        : `<tr><td colspan="4" class="muted">No subjects match the selected Year/Semester filter.</td></tr>`;
+      )
+      .join("")
+    : `<tr><td colspan="4" class="muted">No subjects match the selected Year/Semester filter.</td></tr>`;
 
-    document.getElementById("previewCoursesTable").innerHTML = `
+  document.getElementById("previewCoursesTable").innerHTML = `
     <table class="report-table">
       <thead><tr><th>Code</th><th>Subject Name</th><th>Year &amp; Semester</th><th>Credits</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   `;
-    drawer.classList.remove("hidden");
-}
-
-function renderAttachmentHtml(rec) {
-    if (!rec.attachmentUrl) return "";
-    if (rec.attachmentType === "image") {
-        return `<img src="${escapeHtml(rec.attachmentUrl)}" alt="${escapeHtml(rec.title)}" class="record-preview" />`;
-    }
-    const label = rec.attachmentName ? escapeHtml(rec.attachmentName) : "Open Attached Document";
-    return `<a href="${escapeHtml(rec.attachmentUrl)}" target="_blank" rel="noopener" class="doc-badge">📎 ${label}</a>`;
-}
-
-function renderStatusBadge(status) {
-    if (status === "approved") return `<span class="badge badge-green">✓ Verified</span>`;
-    if (status === "rejected") return `<span class="badge badge-red">✕ Rejected</span>`;
-    return `<span class="badge badge-gold">⏳ Pending Review</span>`;
+  drawer.classList.remove("hidden");
 }
 
 export function renderProfile(user) {
-    document.getElementById("navFacultyChip").textContent = user.facultyName;
-    document.getElementById("profileName").textContent = user.name;
-    document.getElementById("profileDeptText").textContent = `${user.facultyName} — ${user.department || ""}`;
-    document.getElementById("profileEmail").textContent = user.email;
+  document.getElementById("navFacultyChip").textContent = user.facultyName;
+  document.getElementById("profileName").textContent = user.name;
+  document.getElementById("profileDeptText").textContent = `${user.facultyName} — ${user.department || ""}`;
+  document.getElementById("profileEmail").textContent = user.email;
 
-    const roleLabels = {
-        university_principal: "UNIVERSITY PRINCIPAL (READ-ONLY OVERSIGHT)",
-        faculty_principal: "FACULTY DEAN / PRINCIPAL",
-        professor: "FACULTY PROFESSOR",
-        student: "UNDERGRADUATE STUDENT"
-    };
+  // Render avatar (or user initials) in the top navbar for every role
+  const navBox = document.getElementById("navAvatarBox");
+  const navImg = document.getElementById("navAvatarImg");
+  const navInit = document.getElementById("navAvatarInitials");
+  if (navImg && navInit) {
+    const initials = (user.name || "PSU")
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join("");
+    navInit.textContent = initials || "PSU";
 
-    document.getElementById("profileRoleBadge").textContent = roleLabels[user.role] || user.role.toUpperCase();
-    document.getElementById("profileFacultyBadge").textContent = user.facultyName;
-    document.getElementById("profileBio").textContent = user.bio || "No academic bio added yet.";
-
-    const lvlBadge = document.getElementById("profileLevelBadge");
-    const gpaBadge = document.getElementById("profileGpaBadge");
-
-    if (user.role === "student") {
-        lvlBadge.textContent = `Year ${user.level} • Semester ${user.currentSemester || 1}`;
-        lvlBadge.classList.remove("hidden");
-        gpaBadge.textContent = `Cumulative GPA: ${Number(user.gpa || 0).toFixed(2)}`;
-        gpaBadge.classList.remove("hidden");
-    } else if (user.role === "professor") {
-        lvlBadge.textContent = `Year ${user.assignedLevel} Record Reviewer`;
-        lvlBadge.classList.remove("hidden");
-        gpaBadge.classList.add("hidden");
+    if (user.avatarUrl) {
+      navImg.src = `${user.avatarUrl}?v=${Date.now()}`;
+      navImg.classList.remove("hidden");
+      navInit.classList.add("hidden");
+      if (navBox) navBox.onclick = () => openAttachmentModal(user.avatarUrl, "image", `${user.name} — Profile Picture`);
     } else {
-        lvlBadge.textContent = user.role === "university_principal" ? "All 14 PSU Faculties" : "Faculty Authority";
-        gpaBadge.classList.add("hidden");
+      navImg.classList.add("hidden");
+      navInit.classList.remove("hidden");
+      if (navBox) navBox.onclick = null;
     }
+  }
 
-    const linksContainer = document.getElementById("profileLinks");
-    const labels = { linkedin: "LinkedIn", github: "GitHub", behance: "Behance", portfolio: "Portfolio" };
-    linksContainer.innerHTML = Object.entries(user.socialLinks || {})
-        .filter(([, url]) => Boolean(url))
-        .map(([k, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${labels[k]} ↗</a>`)
-        .join("");
+  const roleLabels = {
+    university_principal: "UNIVERSITY PRINCIPAL (READ-ONLY OVERSIGHT)",
+    faculty_principal: "FACULTY DEAN / PRINCIPAL",
+    professor: "FACULTY PROFESSOR",
+    student: "UNDERGRADUATE STUDENT"
+  };
+
+  document.getElementById("profileRoleBadge").textContent = roleLabels[user.role] || user.role.toUpperCase();
+  document.getElementById("profileFacultyBadge").textContent = user.facultyName;
+  document.getElementById("profileBio").textContent = user.bio || "No academic bio added yet.";
+
+  const lvlBadge = document.getElementById("profileLevelBadge");
+  const gpaBadge = document.getElementById("profileGpaBadge");
+
+  if (user.role === "student") {
+    lvlBadge.textContent = `Year ${user.level} • Semester ${user.currentSemester || 1}`;
+    lvlBadge.classList.remove("hidden");
+    gpaBadge.textContent = `Cumulative GPA: ${Number(user.gpa || 0).toFixed(2)}`;
+    gpaBadge.classList.remove("hidden");
+  } else if (user.role === "professor") {
+    lvlBadge.textContent = `Year ${user.assignedLevel} Primary Reviewer`;
+    lvlBadge.classList.remove("hidden");
+    gpaBadge.classList.add("hidden");
+  } else {
+    lvlBadge.textContent = user.role === "university_principal" ? "All 14 PSU Faculties" : "Faculty Authority";
+    gpaBadge.classList.add("hidden");
+  }
+
+  const linksContainer = document.getElementById("profileLinks");
+  const labels = { linkedin: "LinkedIn", github: "GitHub", behance: "Behance", portfolio: "Portfolio" };
+  linksContainer.innerHTML = Object.entries(user.socialLinks || {})
+    .filter(([, url]) => Boolean(url))
+    .map(([k, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${labels[k]} ↗</a>`)
+    .join("");
 }
 
 export function renderStudentOfficialReport(student, catalogData, records) {
-    const container = document.getElementById("studentReportContainer");
-    const verifiedRecords = records.filter((r) => r.status === "approved");
-    const enrolledCourses = (catalogData.courses || []).filter((c) => c.selected);
-    const pastGrades = student.pastGrades || [];
+  const container = document.getElementById("studentReportContainer");
+  const verifiedRecords = records.filter((r) => r.status === "approved");
+  const enrolledCourses = (catalogData.courses || []).filter((c) => c.selected);
+  const pastGrades = student.pastGrades || [];
 
-    const pastRows = pastGrades.length
-        ? pastGrades
-            .map(
-                (g) => `
+  const pastRows = pastGrades.length
+    ? pastGrades
+      .map(
+        (g) => `
         <tr>
           <td><strong>${escapeHtml(g.code)}</strong></td>
           <td>${escapeHtml(g.name)}</td>
@@ -148,39 +198,39 @@ export function renderStudentOfficialReport(student, catalogData, records) {
           <td>${g.credits} Cr</td>
           <td><span class="badge badge-navy">${escapeHtml(g.grade)}</span></td>
         </tr>`
-            )
-            .join("")
-        : `<tr><td colspan="5" class="muted">No past-year grades recorded yet (First-Year Entry).</td></tr>`;
+      )
+      .join("")
+    : `<tr><td colspan="5" class="muted">No past-year grades recorded yet (First-Year Entry).</td></tr>`;
 
-    const enrolledRows = enrolledCourses.length
-        ? enrolledCourses
-            .map(
-                (c) => `
+  const enrolledRows = enrolledCourses.length
+    ? enrolledCourses
+      .map(
+        (c) => `
         <tr>
           <td><strong>${escapeHtml(c.code)}</strong></td>
           <td>${escapeHtml(c.name)}</td>
           <td>${c.credits} Cr</td>
           <td>${c.professorName ? `Prof. ${escapeHtml(c.professorName)}` : "<span class='muted'>Unassigned</span>"}</td>
         </tr>`
-            )
-            .join("")
-        : `<tr><td colspan="4" class="muted">No subjects registered for the active semester yet.</td></tr>`;
+      )
+      .join("")
+    : `<tr><td colspan="4" class="muted">No subjects registered for the active semester yet.</td></tr>`;
 
-    const verifiedSkillRows = verifiedRecords.length
-        ? verifiedRecords
-            .map(
-                (r) => `
+  const verifiedSkillRows = verifiedRecords.length
+    ? verifiedRecords
+      .map(
+        (r) => `
         <tr>
           <td>${escapeHtml(r.date)}</td>
           <td><strong>${escapeHtml(r.title)}</strong></td>
           <td>${escapeHtml(r.category)}</td>
           <td>${escapeHtml(r.reviewedBy || "Faculty")}</td>
         </tr>`
-            )
-            .join("")
-        : `<tr><td colspan="4" class="muted">No faculty-verified achievements yet.</td></tr>`;
+      )
+      .join("")
+    : `<tr><td colspan="4" class="muted">No faculty-verified achievements yet.</td></tr>`;
 
-    container.innerHTML = `
+  container.innerHTML = `
     <div class="card report-card">
       <div class="report-header">
         <div>
@@ -219,22 +269,22 @@ export function renderStudentOfficialReport(student, catalogData, records) {
 }
 
 export function renderRecords(records, onEdit, onDelete) {
-    const grid = document.getElementById("recordsGrid");
-    document.getElementById("recordCount").textContent = records.length;
+  const grid = document.getElementById("recordsGrid");
+  document.getElementById("recordCount").textContent = records.length;
 
-    if (!records.length) {
-        grid.innerHTML = `<p class="muted">No records match the current filter.</p>`;
-        return;
-    }
+  if (!records.length) {
+    grid.innerHTML = `<p class="muted">No records match the current filter.</p>`;
+    return;
+  }
 
-    grid.innerHTML = records
-        .map((rec) => {
-            const skillsHtml = (rec.skills || []).map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("");
-            const noteHtml = rec.reviewNote
-                ? `<div class="review-note"><strong>Reviewer (${escapeHtml(rec.reviewedBy || "Faculty")}):</strong> ${escapeHtml(rec.reviewNote)}</div>`
-                : "";
+  grid.innerHTML = records
+    .map((rec) => {
+      const skillsHtml = (rec.skills || []).map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("");
+      const noteHtml = rec.reviewNote
+        ? `<div class="review-note"><strong>Reviewer (${escapeHtml(rec.reviewedBy || "Faculty")}):</strong> ${escapeHtml(rec.reviewNote)}</div>`
+        : "";
 
-            return `
+      return `
         <article class="card record-card">
           <div>
             <div class="role-row">
@@ -254,25 +304,25 @@ export function renderRecords(records, onEdit, onDelete) {
           </div>
         </article>
       `;
-        })
-        .join("");
+    })
+    .join("");
 
-    grid.querySelectorAll(".edit-rec-btn").forEach((b) => b.addEventListener("click", () => onEdit(b.dataset.id)));
-    grid.querySelectorAll(".del-rec-btn").forEach((b) => b.addEventListener("click", () => onDelete(b.dataset.id)));
+  grid.querySelectorAll(".edit-rec-btn").forEach((b) => b.addEventListener("click", () => onEdit(b.dataset.id)));
+  grid.querySelectorAll(".del-rec-btn").forEach((b) => b.addEventListener("click", () => onDelete(b.dataset.id)));
 }
 
 export function renderReviewQueue(pendingRecords, onDecision) {
-    const grid = document.getElementById("reviewGrid");
-    document.getElementById("pendingBadge").textContent = pendingRecords.length;
+  const grid = document.getElementById("reviewGrid");
+  document.getElementById("pendingBadge").textContent = pendingRecords.length;
 
-    if (!pendingRecords.length) {
-        grid.innerHTML = `<p class="muted">No pending student achievements awaiting verification in this faculty.</p>`;
-        return;
-    }
+  if (!pendingRecords.length) {
+    grid.innerHTML = `<p class="muted">No pending student achievements awaiting verification in this filter.</p>`;
+    return;
+  }
 
-    grid.innerHTML = pendingRecords
-        .map(
-            (rec) => `
+  grid.innerHTML = pendingRecords
+    .map(
+      (rec) => `
       <article class="card record-card">
         <div>
           <div class="role-row">
@@ -291,79 +341,79 @@ export function renderReviewQueue(pendingRecords, onDecision) {
         </div>
       </article>
     `
-        )
-        .join("");
+    )
+    .join("");
 
-    grid.querySelectorAll(".approve-btn").forEach((btn) =>
-        btn.addEventListener("click", () => {
-            const note = grid.querySelector(`.review-input[data-id="${btn.dataset.id}"]`).value;
-            onDecision(btn.dataset.id, "approved", note);
-        })
-    );
-    grid.querySelectorAll(".reject-btn").forEach((btn) =>
-        btn.addEventListener("click", () => {
-            const note = grid.querySelector(`.review-input[data-id="${btn.dataset.id}"]`).value;
-            onDecision(btn.dataset.id, "rejected", note);
-        })
-    );
+  grid.querySelectorAll(".approve-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const note = grid.querySelector(`.review-input[data-id="${btn.dataset.id}"]`).value;
+      onDecision(btn.dataset.id, "approved", note);
+    })
+  );
+  grid.querySelectorAll(".reject-btn").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const note = grid.querySelector(`.review-input[data-id="${btn.dataset.id}"]`).value;
+      onDecision(btn.dataset.id, "rejected", note);
+    })
+  );
 }
 
 export function renderProfessorSubjectPool(courses, profId, onClaim, onRelease) {
-    const grid = document.getElementById("profSubjectsGrid");
-    grid.innerHTML = courses
-        .map((c) => {
-            const isMine = c.professorId === profId;
-            const isTakenByOther = Boolean(c.professorId) && !isMine;
+  const grid = document.getElementById("profSubjectsGrid");
+  grid.innerHTML = courses
+    .map((c) => {
+      const isMine = c.professorId === profId;
+      const isTakenByOther = Boolean(c.professorId) && !isMine;
 
-            let statusBadge = `<span class="badge badge-green">Available to Claim</span>`;
-            let actionBtn = `<button class="btn btn-primary claim-sub-btn" data-code="${c.code}">Select Subject to Teach</button>`;
+      let statusBadge = `<span class="badge badge-green">Available to Claim</span>`;
+      let actionBtn = `<button class="btn btn-primary claim-sub-btn" data-code="${c.code}">Select Subject to Teach</button>`;
 
-            if (isMine) {
-                statusBadge = `<span class="badge badge-navy">Assigned to You</span>`;
-                actionBtn = `<button class="btn btn-outline release-sub-btn" data-code="${c.code}">Release Subject</button>`;
-            } else if (isTakenByOther) {
-                statusBadge = `<span class="badge badge-red">Locked — Prof. ${escapeHtml(c.professorName)}</span>`;
-                actionBtn = `<button class="btn btn-outline" disabled>Already Taken</button>`;
-            }
+      if (isMine) {
+        statusBadge = `<span class="badge badge-navy">Assigned to You</span>`;
+        actionBtn = `<button class="btn btn-outline release-sub-btn" data-code="${c.code}">Release Subject</button>`;
+      } else if (isTakenByOther) {
+        statusBadge = `<span class="badge badge-red">Locked — Prof. ${escapeHtml(c.professorName)}</span>`;
+        actionBtn = `<button class="btn btn-outline" disabled>Already Taken</button>`;
+      }
 
-            return `
+      return `
         <div class="course-item ${isTakenByOther ? "locked" : ""}">
           <div>
             <div class="course-top">
               <strong>${escapeHtml(c.code)} — ${escapeHtml(c.name)}</strong>
               <span class="badge badge-gold">${c.credits} Cr</span>
             </div>
-            <p class="muted">Year ${c.year} • Semester ${c.semester}</p>
+            <p class="muted">Year ${c.year} • Semester ${c.semester} • ${escapeHtml(c.department || "All")}</p>
             <div style="margin:0.5rem 0;">${statusBadge}</div>
           </div>
           <div>${actionBtn}</div>
         </div>
       `;
-        })
-        .join("");
+    })
+    .join("");
 
-    grid.querySelectorAll(".claim-sub-btn").forEach((b) => b.addEventListener("click", () => onClaim(b.dataset.code)));
-    grid.querySelectorAll(".release-sub-btn").forEach((b) => b.addEventListener("click", () => onRelease(b.dataset.code)));
+  grid.querySelectorAll(".claim-sub-btn").forEach((b) => b.addEventListener("click", () => onClaim(b.dataset.code)));
+  grid.querySelectorAll(".release-sub-btn").forEach((b) => b.addEventListener("click", () => onRelease(b.dataset.code)));
 }
 
 export function renderCourseRegistration(catalogData, onSelectionChange) {
-    document.getElementById("semesterHeaderTitle").textContent =
-        `${catalogData.facultyName} — Year ${catalogData.year}, Semester ${catalogData.semester} Registration`;
+  document.getElementById("semesterHeaderTitle").textContent =
+    `${catalogData.facultyName} — Year ${catalogData.year}, Semester ${catalogData.semester} Registration`;
 
-    const passedBar = document.getElementById("passedCoursesBar");
-    const list = document.getElementById("coursesList");
+  const passedBar = document.getElementById("passedCoursesBar");
+  const list = document.getElementById("coursesList");
 
-    passedBar.innerHTML = `<strong>Department:</strong> ${escapeHtml(catalogData.department)} &nbsp;|&nbsp; <strong>Cumulative GPA:</strong> ${catalogData.gpa.toFixed(2)} &nbsp;|&nbsp; <strong>Passed Prerequisites:</strong> ${catalogData.passedCourses.length ? catalogData.passedCourses.join(", ") : "None"
-        }`;
+  passedBar.innerHTML = `<strong>Department:</strong> ${escapeHtml(catalogData.department)} &nbsp;|&nbsp; <strong>Cumulative GPA:</strong> ${catalogData.gpa.toFixed(2)} &nbsp;|&nbsp; <strong>Passed Prerequisites:</strong> ${catalogData.passedCourses.length ? catalogData.passedCourses.join(", ") : "None"
+    }`;
 
-    if (!catalogData.courses.length) {
-        list.innerHTML = `<p class="muted">No subjects are currently scheduled for Year ${catalogData.year}, Semester ${catalogData.semester} in ${escapeHtml(catalogData.facultyName)}.</p>`;
-        return;
-    }
+  if (!catalogData.courses.length) {
+    list.innerHTML = `<p class="muted">No subjects are currently scheduled for Year ${catalogData.year}, Semester ${catalogData.semester} in ${escapeHtml(catalogData.facultyName)}.</p>`;
+    return;
+  }
 
-    list.innerHTML = catalogData.courses
-        .map(
-            (c) => `
+  list.innerHTML = catalogData.courses
+    .map(
+      (c) => `
       <div class="course-item ${c.eligible ? "" : "locked"}">
         <div>
           <div class="course-top">
@@ -380,88 +430,97 @@ export function renderCourseRegistration(catalogData, onSelectionChange) {
         </label>
       </div>
     `
-        )
-        .join("");
+    )
+    .join("");
 
-    list.querySelectorAll(".course-cb").forEach((cb) => cb.addEventListener("change", onSelectionChange));
-    onSelectionChange();
+  list.querySelectorAll(".course-cb").forEach((cb) => cb.addEventListener("change", onSelectionChange));
+  onSelectionChange();
 }
 
 export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
-    const subYearSelect = document.getElementById("subYear");
-    const prevYear = subYearSelect.value;
-    subYearSelect.innerHTML = "";
-    for (let y = 1; y <= facultyObj.years; y++) {
-        subYearSelect.add(new Option(`Year ${y}`, y));
-    }
-    if (prevYear && Number(prevYear) <= facultyObj.years) subYearSelect.value = prevYear;
+  const subYearSelect = document.getElementById("subYear");
+  const prevYear = subYearSelect.value;
+  subYearSelect.innerHTML = "";
+  for (let y = 1; y <= facultyObj.years; y++) {
+    subYearSelect.add(new Option(`Year ${y}`, y));
+  }
+  if (prevYear && Number(prevYear) <= facultyObj.years) subYearSelect.value = prevYear;
 
-    const currContainer = document.getElementById("adminCurriculumTable");
-    currContainer.innerHTML = `
+  const subDeptSelect = document.getElementById("subDept");
+  if (subDeptSelect) {
+    const prevDept = subDeptSelect.value;
+    subDeptSelect.innerHTML = `<option value="All">All Faculty Departments</option>`;
+    facultyObj.departments.forEach((d) => subDeptSelect.add(new Option(d, d)));
+    if (prevDept) subDeptSelect.value = prevDept;
+  }
+
+  const currContainer = document.getElementById("adminCurriculumTable");
+  currContainer.innerHTML = `
     <table class="report-table">
       <thead>
-        <tr><th>Code</th><th>Subject Name</th><th>Term</th><th>Credits</th><th>Assigned Professor</th><th>Actions</th></tr>
+        <tr><th>Code</th><th>Subject Name</th><th>Department</th><th>Term</th><th>Credits</th><th>Assigned Professor</th><th>Actions</th></tr>
       </thead>
       <tbody>
         ${courses
-            .map(
-                (c) => `
+      .map(
+        (c) => `
           <tr>
             <td><strong>${escapeHtml(c.code)}</strong></td>
             <td>${escapeHtml(c.name)}</td>
+            <td>${escapeHtml(c.department || "All")}</td>
             <td>Year ${c.year} / Sem ${c.semester}</td>
             <td>${c.credits} Cr</td>
             <td>${c.professorName ? `Prof. ${escapeHtml(c.professorName)}` : "<span class='muted'>Unassigned</span>"}</td>
             <td class="actions">
               <button class="btn btn-outline admin-edit-sub" data-code="${c.code}">Edit</button>
               ${c.professorId
-                        ? `<button class="btn btn-danger admin-unassign-sub" data-code="${c.code}">Unassign Prof</button>`
-                        : ""
-                    }
+            ? `<button class="btn btn-danger admin-unassign-sub" data-code="${c.code}">Unassign Prof</button>`
+            : ""
+          }
             </td>
           </tr>`
-            )
-            .join("")}
+      )
+      .join("")}
       </tbody>
     </table>
   `;
 
-    currContainer.querySelectorAll(".admin-edit-sub").forEach((b) =>
-        b.addEventListener("click", () => {
-            const target = courses.find((c) => c.code === b.dataset.code);
-            if (target) handlers.onStartEditSubject(target);
-        })
-    );
-    currContainer.querySelectorAll(".admin-unassign-sub").forEach((b) =>
-        b.addEventListener("click", () => handlers.onUnassignProfessor(b.dataset.code))
-    );
+  currContainer.querySelectorAll(".admin-edit-sub").forEach((b) =>
+    b.addEventListener("click", () => {
+      const target = courses.find((c) => c.code === b.dataset.code);
+      if (target) handlers.onStartEditSubject(target);
+    })
+  );
+  currContainer.querySelectorAll(".admin-unassign-sub").forEach((b) =>
+    b.addEventListener("click", () => handlers.onUnassignProfessor(b.dataset.code))
+  );
 
-    const usersContainer = document.getElementById("adminUsersList");
-    const courseOptions = courses.map((c) => `<option value="${c.code}">${c.code} (${c.name})</option>`).join("");
-    const gradeOptions = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "F"]
-        .map((g) => `<option value="${g}">${g}</option>`)
-        .join("");
+  const usersContainer = document.getElementById("adminUsersList");
+  const courseOptions = courses.map((c) => `<option value="${c.code}">${c.code} (${c.name})</option>`).join("");
+  const gradeOptions = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "F"]
+    .map((g) => `<option value="${g}">${g}</option>`)
+    .join("");
 
-    const yearOptsHtml = (selectedYr) => {
-        let html = "";
-        for (let y = 1; y <= facultyObj.years; y++) {
-            html += `<option value="${y}" ${Number(selectedYr) === y ? "selected" : ""}>Year ${y}</option>`;
-        }
-        return html;
-    };
+  const yearOptsHtml = (selectedYr) => {
+    let html = "";
+    for (let y = 1; y <= facultyObj.years; y++) {
+      html += `<option value="${y}" ${Number(selectedYr) === y ? "selected" : ""}>Year ${y}</option>`;
+    }
+    return html;
+  };
 
-    usersContainer.innerHTML = users
-        .map((u) => {
-            if (u.role !== "student") {
-                return `
+  usersContainer.innerHTML = users
+    .map((u) => {
+      if (u.role !== "student") {
+        return `
           <div class="admin-row">
             <div>
               <strong>${escapeHtml(u.name)}</strong> (${escapeHtml(u.email)})
               <span class="badge badge-navy">${u.role.toUpperCase()}</span>
             </div>
           </div>`;
-            }
-            return `
+      }
+      return `
         <div class="admin-row">
           <div>
             <strong>${escapeHtml(u.name)}</strong> (${escapeHtml(u.department)}) — Year ${u.level}, Sem ${u.currentSemester || 1}
@@ -482,25 +541,25 @@ export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
             <button class="btn btn-primary adm-save-grade" data-id="${u.id}">Update</button>
           </div>
         </div>`;
-        })
-        .join("");
+    })
+    .join("");
 
-    usersContainer.querySelectorAll(".adm-save-grade").forEach((btn) =>
-        btn.addEventListener("click", () => {
-            const id = btn.dataset.id;
-            const level = usersContainer.querySelector(`.adm-yr[data-id="${id}"]`).value;
-            const currentSemester = usersContainer.querySelector(`.adm-sem[data-id="${id}"]`).value;
-            const code = usersContainer.querySelector(`.adm-sub[data-id="${id}"]`).value;
-            const grade = usersContainer.querySelector(`.adm-grd[data-id="${id}"]`).value;
-            handlers.onUpdateStudentAcademic(id, { level, currentSemester, code, grade });
-        })
-    );
+  usersContainer.querySelectorAll(".adm-save-grade").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      const level = usersContainer.querySelector(`.adm-yr[data-id="${id}"]`).value;
+      const currentSemester = usersContainer.querySelector(`.adm-sem[data-id="${id}"]`).value;
+      const code = usersContainer.querySelector(`.adm-sub[data-id="${id}"]`).value;
+      const grade = usersContainer.querySelector(`.adm-grd[data-id="${id}"]`).value;
+      handlers.onUpdateStudentAcademic(id, { level, currentSemester, code, grade });
+    })
+  );
 
-    const logsContainer = document.getElementById("adminLogsList");
-    logsContainer.innerHTML = logs.length
-        ? logs
-            .map(
-                (l) => `
+  const logsContainer = document.getElementById("adminLogsList");
+  logsContainer.innerHTML = logs.length
+    ? logs
+      .map(
+        (l) => `
         <div class="log-item">
           <div>
             <span class="badge badge-navy">${escapeHtml(l.action)}</span>
@@ -508,26 +567,26 @@ export function renderDeanPanel(facultyObj, courses, users, logs, handlers) {
           </div>
           <small class="muted">${new Date(l.timestamp).toLocaleString()}</small>
         </div>`
-            )
-            .join("")
-        : `<p class="muted">No activity logs recorded yet for this faculty.</p>`;
+      )
+      .join("")
+    : `<p class="muted">No activity logs recorded yet for this faculty.</p>`;
 }
 
 export function renderUniversityPrincipalDashboard(overview, filterFacultyId = "ALL") {
-    const stats = overview.facultyStats || [];
-    const totalStudents = stats.reduce((s, f) => s + f.studentCount, 0);
-    const totalProfs = stats.reduce((s, f) => s + f.professorCount, 0);
-    const totalCourses = stats.reduce((s, f) => s + f.courseCount, 0);
-    const totalVerified = stats.reduce((s, f) => s + f.verifiedAchievements, 0);
+  const stats = overview.facultyStats || [];
+  const totalStudents = stats.reduce((s, f) => s + f.studentCount, 0);
+  const totalProfs = stats.reduce((s, f) => s + f.professorCount, 0);
+  const totalCourses = stats.reduce((s, f) => s + f.courseCount, 0);
+  const totalVerified = stats.reduce((s, f) => s + f.verifiedAchievements, 0);
 
-    document.getElementById("uniKpiStrip").innerHTML = `
+  document.getElementById("uniKpiStrip").innerHTML = `
     <div class="kpi-box"><span>Total PSU Students</span><strong>${totalStudents}</strong></div>
     <div class="kpi-box"><span>Faculty Professors</span><strong>${totalProfs}</strong></div>
     <div class="kpi-box"><span>University Subjects</span><strong>${totalCourses}</strong></div>
     <div class="kpi-box"><span>Verified Student Records</span><strong>${totalVerified}</strong></div>
   `;
 
-    document.getElementById("uniFacultiesTable").innerHTML = `
+  document.getElementById("uniFacultiesTable").innerHTML = `
     <table class="report-table">
       <thead>
         <tr>
@@ -541,8 +600,8 @@ export function renderUniversityPrincipalDashboard(overview, filterFacultyId = "
       </thead>
       <tbody>
         ${stats
-            .map(
-                (f) => `
+      .map(
+        (f) => `
           <tr>
             <td><strong>${escapeHtml(f.name)}</strong></td>
             <td>${escapeHtml(f.deanName)}<br/><small class="muted">${escapeHtml(f.deanEmail)}</small></td>
@@ -551,26 +610,26 @@ export function renderUniversityPrincipalDashboard(overview, filterFacultyId = "
             <td>${f.courseCount} (${f.assignedCourseCount} claimed)</td>
             <td><span class="badge badge-green">${f.avgGpa.toFixed(2)}</span></td>
           </tr>`
-            )
-            .join("")}
+      )
+      .join("")}
       </tbody>
     </table>
   `;
 
-    const rosterUsers = (overview.users || []).filter(
-        (u) =>
-            (u.role === "student" || u.role === "professor") &&
-            (filterFacultyId === "ALL" || u.facultyId === filterFacultyId)
-    );
+  const rosterUsers = (overview.users || []).filter(
+    (u) =>
+      (u.role === "student" || u.role === "professor") &&
+      (filterFacultyId === "ALL" || u.facultyId === filterFacultyId)
+  );
 
-    document.getElementById("uniRosterTable").innerHTML = rosterUsers.length
-        ? `
+  document.getElementById("uniRosterTable").innerHTML = rosterUsers.length
+    ? `
       <table class="report-table">
         <thead><tr><th>Name</th><th>Role</th><th>Faculty</th><th>Department</th><th>Standing</th></tr></thead>
         <tbody>
           ${rosterUsers
-            .map(
-                (u) => `
+      .map(
+        (u) => `
             <tr>
               <td><strong>${escapeHtml(u.name)}</strong><br/><small class="muted">${escapeHtml(u.email)}</small></td>
               <td><span class="badge badge-navy">${u.role.toUpperCase()}</span></td>
@@ -578,17 +637,17 @@ export function renderUniversityPrincipalDashboard(overview, filterFacultyId = "
               <td>${escapeHtml(u.department)}</td>
               <td>${u.role === "student" ? `Year ${u.level} • GPA ${Number(u.gpa || 0).toFixed(2)}` : `Year ${u.assignedLevel} Reviewer`}</td>
             </tr>`
-            )
-            .join("")}
+      )
+      .join("")}
         </tbody>
       </table>`
-        : `<p class="muted" style="margin-top:0.75rem;">No students or professors registered under this filter yet.</p>`;
+    : `<p class="muted" style="margin-top:0.75rem;">No students or professors registered under this filter yet.</p>`;
 
-    const logs = overview.logs || [];
-    document.getElementById("uniLogsList").innerHTML = logs.length
-        ? logs
-            .map(
-                (l) => `
+  const logs = overview.logs || [];
+  document.getElementById("uniLogsList").innerHTML = logs.length
+    ? logs
+      .map(
+        (l) => `
         <div class="log-item">
           <div>
             <span class="badge badge-emerald">${escapeHtml(l.facultyId.toUpperCase())}</span>
@@ -597,7 +656,7 @@ export function renderUniversityPrincipalDashboard(overview, filterFacultyId = "
           </div>
           <small class="muted">${new Date(l.timestamp).toLocaleString()}</small>
         </div>`
-            )
-            .join("")
-        : `<p class="muted">No university logs recorded yet.</p>`;
+      )
+      .join("")
+    : `<p class="muted">No university logs recorded yet.</p>`;
 }

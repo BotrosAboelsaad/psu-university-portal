@@ -7,53 +7,49 @@ const sharp = require("sharp");
 const approvedLists = require("../data/approvedLists.json");
 
 const UPLOADS_DIR = path.join(os.tmpdir(), "psu-uploads");
+const IMAGE_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const PDF_MIME = "application/pdf";
 
-const IMAGE_MIMES = ["image/jpeg", "image/png", "image/webp"];
-const DOC_MIMES = [
-    "application/pdf",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/vnd.ms-powerpoint",
-    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-];
-const ALL_ALLOWED_MIMES = [...IMAGE_MIMES, ...DOC_MIMES];
-
-const upload = multer({
+const recordUpload = multer({
     storage: multer.memoryStorage(),
-    limits: { fileSize: approvedLists.limits?.docMaxBytes || 10 * 1024 * 1024 },
+    limits: { fileSize: approvedLists.limits?.fileMaxBytes || 8 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
-        if (!ALL_ALLOWED_MIMES.includes(file.mimetype)) {
-            return cb(new Error("Allowed formats: JPG, PNG, WebP, PDF, DOC/DOCX, or PPT/PPTX."));
+        if (!IMAGE_MIMES.has(file.mimetype) && file.mimetype !== PDF_MIME) {
+            return cb(new Error("Only JPG, PNG, WebP images and PDF documents are accepted."));
         }
         cb(null, true);
     }
 }).single("attachment");
 
+const avatarUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 4 * 1024 * 1024 },
+    fileFilter: (req, file, cb) => {
+        if (!IMAGE_MIMES.has(file.mimetype)) {
+            return cb(new Error("Profile picture must be a JPG, PNG, or WebP image (max 4 MB)."));
+        }
+        cb(null, true);
+    }
+}).single("avatar");
+
 function handleRecordUpload(req, res, next) {
-    upload(req, res, async (err) => {
+    recordUpload(req, res, async (err) => {
         if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
-            return res.status(400).json({ error: "Attachment exceeds the 10 MB maximum size." });
+            return res.status(400).json({ error: "Attachment exceeds the 8 MB maximum limit." });
         }
-        if (err) {
-            return res.status(400).json({ error: err.message });
-        }
+        if (err) return res.status(400).json({ error: err.message });
         if (!req.file) return next();
 
         try {
-            // Ensure server/uploads exists in fresh cloud containers
             await fs.mkdir(UPLOADS_DIR, { recursive: true });
 
-            const isImage = IMAGE_MIMES.includes(req.file.mimetype);
-
-            if (isImage) {
+            if (IMAGE_MIMES.has(req.file.mimetype)) {
                 const filename = `${crypto.randomUUID()}.webp`;
-                const outputPath = path.join(UPLOADS_DIR, filename);
-
                 await sharp(req.file.buffer)
                     .rotate()
                     .resize({ width: 1200, withoutEnlargement: true })
-                    .webp({ quality: 80 })
-                    .toFile(outputPath);
+                    .webp({ quality: 82 })
+                    .toFile(path.join(UPLOADS_DIR, filename));
 
                 req.uploadedAttachment = {
                     attachmentUrl: `/uploads/${filename}`,
@@ -63,30 +59,50 @@ function handleRecordUpload(req, res, next) {
                 return next();
             }
 
-            if (req.file.mimetype === "application/pdf") {
-                const header = req.file.buffer.subarray(0, 5).toString("ascii");
-                if (header !== "%PDF-") {
-                    return res.status(400).json({ error: "Invalid or corrupted PDF file." });
-                }
+            if (req.file.buffer.subarray(0, 5).toString("ascii") !== "%PDF-") {
+                return res.status(400).json({ error: "Invalid or corrupted PDF file." });
             }
 
-            const safeExt = path.extname(req.file.originalname).toLowerCase() || ".bin";
-            const filename = `${crypto.randomUUID()}${safeExt}`;
-            const outputPath = path.join(UPLOADS_DIR, filename);
-
-            await fs.writeFile(outputPath, req.file.buffer);
+            const filename = `${crypto.randomUUID()}.pdf`;
+            await fs.writeFile(path.join(UPLOADS_DIR, filename), req.file.buffer);
 
             req.uploadedAttachment = {
                 attachmentUrl: `/uploads/${filename}`,
-                attachmentType: "document",
+                attachmentType: "pdf",
                 attachmentName: req.file.originalname
             };
             next();
         } catch (processErr) {
-            console.error("Attachment processing error:", processErr);
-            res.status(500).json({ error: `Failed to process the file: ${processErr.message}` });
+            console.error("Attachment error:", processErr);
+            res.status(500).json({ error: "Unable to process uploaded image or PDF." });
         }
     });
 }
 
-module.exports = { handleRecordUpload };
+function handleAvatarUpload(req, res, next) {
+    avatarUpload(req, res, async (err) => {
+        if (err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE") {
+            return res.status(400).json({ error: "Profile picture must be 4 MB or less." });
+        }
+        if (err) return res.status(400).json({ error: err.message });
+        if (!req.file) return res.status(400).json({ error: "Please select an image file first." });
+
+        try {
+            await fs.mkdir(UPLOADS_DIR, { recursive: true });
+            const filename = `avatar-${crypto.randomUUID()}.webp`;
+            await sharp(req.file.buffer)
+                .rotate()
+                .resize(320, 320, { fit: "cover" })
+                .webp({ quality: 85 })
+                .toFile(path.join(UPLOADS_DIR, filename));
+
+            req.uploadedAvatarUrl = `/uploads/${filename}`;
+            next();
+        } catch (processErr) {
+            console.error("Avatar processing error:", processErr);
+            res.status(500).json({ error: "Unable to process profile picture." });
+        }
+    });
+}
+
+module.exports = { handleRecordUpload, handleAvatarUpload, UPLOADS_DIR };

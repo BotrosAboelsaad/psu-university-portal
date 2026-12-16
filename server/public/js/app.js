@@ -1,37 +1,54 @@
 import { api } from "./api.js";
 import { validateRegistrationClient, validateAttachment, validateUrls } from "./validator.js";
-import {
-    renderLandingShowcase,
-    renderFacultyPreviewDrawer,
-    renderProfile,
-    renderStudentOfficialReport,
-    renderRecords,
-    renderReviewQueue,
-    renderProfessorSubjectPool,
-    renderCourseRegistration,
-    renderDeanPanel,
-    renderUniversityPrincipalDashboard
-} from "./ui.js";
+import * as ui from "./ui.js";
 
 let config = null;
 let currentUser = null;
 let allRecords = [];
+let pendingCache = [];
 let selectedSkills = new Set();
 let previewedFacultyId = null;
 let uniOverviewCache = null;
 
-const landingWrapper = document.getElementById("landingWrapper");
-const workspaceSection = document.getElementById("workspaceSection");
-const publicNav = document.getElementById("publicNav");
-const navLinks = document.getElementById("navLinks");
+const on = (id, event, handler) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(event, handler);
+};
+
+// Global lightbox trigger for clickable image/PDF attachments
+document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".attachment-trigger");
+    if (trigger && ui.openAttachmentModal) {
+        ui.openAttachmentModal(trigger.dataset.url, trigger.dataset.type, trigger.dataset.name);
+    }
+});
+
+on("closeModalBtn", "click", () => {
+    document.getElementById("attachmentModal")?.classList.add("hidden");
+    const body = document.getElementById("modalBody");
+    if (body) body.innerHTML = "";
+});
+
+on("attachmentModal", "click", (e) => {
+    if (e.target.id === "attachmentModal") {
+        document.getElementById("attachmentModal")?.classList.add("hidden");
+        const body = document.getElementById("modalBody");
+        if (body) body.innerHTML = "";
+    }
+});
 
 async function init() {
     try {
         config = await api.getConfig();
+        if (!config || !Array.isArray(config.faculties)) {
+            throw new Error("Server returned config without faculties list.");
+        }
         populateUniversityLists();
-        renderLandingShowcase(config, handleFacultyPreview);
+        ui.renderLandingShowcase(config, handleFacultyPreview);
     } catch (err) {
-        document.getElementById("authError").textContent = err.message;
+        console.error("PSU Portal init error:", err);
+        const errEl = document.getElementById("authError");
+        if (errEl) errEl.textContent = `Startup error: ${err.message}`;
     }
 
     if (api.getToken()) {
@@ -52,43 +69,50 @@ function populateUniversityLists() {
     const regFac = document.getElementById("regFaculty");
     const uniFilter = document.getElementById("uniFacultyFilter");
 
-    // Add Central University option at top of Login selector for University Principal
-    loginFac.add(new Option("Port Said University — Central Administration (University Principal)", "university"));
+    if (loginFac) {
+        loginFac.innerHTML = "";
+        loginFac.add(new Option("Port Said University — Central Administration (University Principal)", "university"));
+    }
+    if (regFac) regFac.innerHTML = "";
 
     config.faculties.forEach((f) => {
-        loginFac.add(new Option(f.name, f.id));
-        regFac.add(new Option(f.name, f.id));
-        uniFilter.add(new Option(f.name, f.id));
+        loginFac?.add(new Option(f.name, f.id));
+        regFac?.add(new Option(f.name, f.id));
+        uniFilter?.add(new Option(f.name, f.id));
     });
 
-    syncRegistrationFacultyFields(regFac.value);
-    regFac.addEventListener("change", (e) => syncRegistrationFacultyFields(e.target.value));
+    if (regFac) {
+        syncRegistrationFacultyFields(regFac.value);
+        regFac.addEventListener("change", (e) => syncRegistrationFacultyFields(e.target.value));
+    }
 
     const categorySelect = document.getElementById("recordCategory");
     const filterSelect = document.getElementById("categoryFilter");
     const skillsPicker = document.getElementById("skillsPicker");
 
-    config.categories.forEach((cat) => {
-        categorySelect.add(new Option(cat, cat));
-        filterSelect.add(new Option(cat, cat));
+    (config.categories || []).forEach((cat) => {
+        categorySelect?.add(new Option(cat, cat));
+        filterSelect?.add(new Option(cat, cat));
     });
 
-    skillsPicker.innerHTML = config.skills
-        .map((skill) => `<span class="skill-chip" data-skill="${skill}">${skill}</span>`)
-        .join("");
+    if (skillsPicker) {
+        skillsPicker.innerHTML = (config.skills || [])
+            .map((skill) => `<span class="skill-chip" data-skill="${skill}">${skill}</span>`)
+            .join("");
 
-    skillsPicker.querySelectorAll(".skill-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-            const skill = chip.dataset.skill;
-            if (selectedSkills.has(skill)) {
-                selectedSkills.delete(skill);
-                chip.classList.remove("selected");
-            } else if (selectedSkills.size < config.limits.maxSkillsPerRecord) {
-                selectedSkills.add(skill);
-                chip.classList.add("selected");
-            }
+        skillsPicker.querySelectorAll(".skill-chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+                const skill = chip.dataset.skill;
+                if (selectedSkills.has(skill)) {
+                    selectedSkills.delete(skill);
+                    chip.classList.remove("selected");
+                } else if (selectedSkills.size < (config.limits?.maxSkillsPerRecord || 6)) {
+                    selectedSkills.add(skill);
+                    chip.classList.add("selected");
+                }
+            });
         });
-    });
+    }
 }
 
 function syncRegistrationFacultyFields(facultyId) {
@@ -99,14 +123,17 @@ function syncRegistrationFacultyFields(facultyId) {
     const lvlSelect = document.getElementById("regLevel");
     const profLvlSelect = document.getElementById("regAssignedLevel");
 
-    deptSelect.innerHTML = "";
-    faculty.departments.forEach((d) => deptSelect.add(new Option(d, d)));
-
-    lvlSelect.innerHTML = "";
-    profLvlSelect.innerHTML = "";
-    for (let y = 1; y <= faculty.years; y++) {
-        lvlSelect.add(new Option(`Year ${y}`, y));
-        profLvlSelect.add(new Option(`Year ${y} Reviewer`, y));
+    if (deptSelect) {
+        deptSelect.innerHTML = "";
+        faculty.departments.forEach((d) => deptSelect.add(new Option(d, d)));
+    }
+    if (lvlSelect && profLvlSelect) {
+        lvlSelect.innerHTML = "";
+        profLvlSelect.innerHTML = "";
+        for (let y = 1; y <= faculty.years; y++) {
+            lvlSelect.add(new Option(`Year ${y}`, y));
+            profLvlSelect.add(new Option(`Year ${y} Reviewer`, y));
+        }
     }
 }
 
@@ -116,20 +143,24 @@ function handleFacultyPreview(facultyId) {
     if (!faculty) return;
 
     const yrFilter = document.getElementById("previewYearFilter");
-    yrFilter.innerHTML = `<option value="ALL">All Years</option>`;
-    for (let y = 1; y <= faculty.years; y++) {
-        yrFilter.add(new Option(`Year ${y}`, y));
+    if (yrFilter) {
+        yrFilter.innerHTML = `<option value="ALL">All Years</option>`;
+        for (let y = 1; y <= faculty.years; y++) {
+            yrFilter.add(new Option(`Year ${y}`, y));
+        }
     }
-    document.getElementById("previewSemFilter").value = "ALL";
+    const semFilter = document.getElementById("previewSemFilter");
+    if (semFilter) semFilter.value = "ALL";
+
     refreshFacultyPreviewDrawer();
-    document.getElementById("facultyPreviewBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("facultyPreviewBox")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function refreshFacultyPreviewDrawer() {
     if (!previewedFacultyId) return;
     const faculty = getFacultyById(previewedFacultyId);
-    const yr = document.getElementById("previewYearFilter").value;
-    const sem = document.getElementById("previewSemFilter").value;
+    const yr = document.getElementById("previewYearFilter")?.value || "ALL";
+    const sem = document.getElementById("previewSemFilter")?.value || "ALL";
 
     const filteredCourses = (config.publicCourses || []).filter((c) => {
         if (c.facultyId !== previewedFacultyId) return false;
@@ -137,13 +168,13 @@ function refreshFacultyPreviewDrawer() {
         if (sem !== "ALL" && Number(c.semester) !== Number(sem)) return false;
         return true;
     });
-    renderFacultyPreviewDrawer(faculty, filteredCourses);
+    ui.renderFacultyPreviewDrawer(faculty, filteredCourses);
 }
 
-document.getElementById("previewYearFilter").addEventListener("change", refreshFacultyPreviewDrawer);
-document.getElementById("previewSemFilter").addEventListener("change", refreshFacultyPreviewDrawer);
-document.getElementById("closePreviewBtn").addEventListener("click", () => {
-    document.getElementById("facultyPreviewBox").classList.add("hidden");
+on("previewYearFilter", "change", refreshFacultyPreviewDrawer);
+on("previewSemFilter", "change", refreshFacultyPreviewDrawer);
+on("closePreviewBtn", "click", () => {
+    document.getElementById("facultyPreviewBox")?.classList.add("hidden");
 });
 
 function applyRoleNavigation(role) {
@@ -158,7 +189,7 @@ function applyRoleNavigation(role) {
 
 function switchView(viewId) {
     document.querySelectorAll(".view-panel").forEach((panel) => panel.classList.add("hidden"));
-    document.getElementById(viewId).classList.remove("hidden");
+    document.getElementById(viewId)?.classList.remove("hidden");
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.view === viewId);
@@ -169,44 +200,63 @@ document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => switchView(btn.dataset.view));
 });
 
+function populateReviewYearFilter(facultyObj) {
+    const sel = document.getElementById("reviewYearFilter");
+    if (!sel || !facultyObj) return;
+    sel.innerHTML = `<option value="ALL">All Faculty Years</option>`;
+    for (let y = 1; y <= facultyObj.years; y++) {
+        sel.add(new Option(`Year ${y} Students`, y));
+    }
+}
+
+function applyReviewYearFilter() {
+    const yr = document.getElementById("reviewYearFilter")?.value || "ALL";
+    const list = yr === "ALL" ? pendingCache : pendingCache.filter((r) => Number(r.studentLevel) === Number(yr));
+    ui.renderReviewQueue(list, handleProfessorDecision);
+    const badge = document.getElementById("pendingBadge");
+    if (badge) badge.textContent = pendingCache.length;
+}
+
+on("reviewYearFilter", "change", applyReviewYearFilter);
+
 async function loadWorkspace() {
     currentUser = await api.getProfile();
 
-    landingWrapper.classList.add("hidden");
-    publicNav.classList.add("hidden");
-    workspaceSection.classList.remove("hidden");
-    navLinks.classList.remove("hidden");
+    document.getElementById("landingWrapper")?.classList.add("hidden");
+    document.getElementById("publicNav")?.classList.add("hidden");
+    document.getElementById("workspaceSection")?.classList.remove("hidden");
+    document.getElementById("navLinks")?.classList.remove("hidden");
 
     applyRoleNavigation(currentUser.role);
-    renderProfile(currentUser);
+    ui.renderProfile(currentUser);
     switchView("profileView");
 
     if (currentUser.role === "student") {
         const [records, courseData] = await Promise.all([api.getRecords(), api.getCourses()]);
         allRecords = records;
         applyFilterAndRender();
-        renderCourseRegistration(courseData, updateCreditCounter);
-        renderStudentOfficialReport(currentUser, courseData, allRecords);
+        ui.renderCourseRegistration(courseData, updateCreditCounter);
+        ui.renderStudentOfficialReport(currentUser, courseData, allRecords);
     }
 
     if (currentUser.role === "professor") {
+        const facultyObj = getFacultyById(currentUser.facultyId);
+        populateReviewYearFilter(facultyObj);
         const [pending, catalog] = await Promise.all([api.getPendingRecords(), api.getCourses()]);
-        renderReviewQueue(pending, handleProfessorDecision);
-        renderProfessorSubjectPool(
-            catalog.courses,
-            currentUser.id,
-            handleClaimSubject,
-            handleReleaseSubject
-        );
+        pendingCache = pending;
+        applyReviewYearFilter();
+        ui.renderProfessorSubjectPool(catalog.courses, currentUser.id, handleClaimSubject, handleReleaseSubject);
     }
 
     if (currentUser.role === "faculty_principal") {
+        const facultyObj = getFacultyById(currentUser.facultyId);
+        populateReviewYearFilter(facultyObj);
         await refreshDeanWorkspace();
     }
 
     if (currentUser.role === "university_principal") {
         uniOverviewCache = await api.getUniversityOverview();
-        renderUniversityPrincipalDashboard(uniOverviewCache, "ALL");
+        ui.renderUniversityPrincipalDashboard(uniOverviewCache, "ALL");
     }
 }
 
@@ -218,8 +268,9 @@ async function refreshDeanWorkspace() {
         api.getUsersDean(),
         api.getFacultyLogsDean()
     ]);
-    renderReviewQueue(pending, handleProfessorDecision);
-    renderDeanPanel(facultyObj, catalog.courses, users, logs, {
+    pendingCache = pending;
+    applyReviewYearFilter();
+    ui.renderDeanPanel(facultyObj, catalog.courses, users, logs, {
         onStartEditSubject: startEditSubjectDean,
         onUnassignProfessor: handleReleaseSubject,
         onUpdateStudentAcademic: handleDeanTranscriptUpdate
@@ -227,34 +278,33 @@ async function refreshDeanWorkspace() {
 }
 
 // Auth Tab & Role Toggle
-document.getElementById("showLoginTab").addEventListener("click", (e) => {
+on("showLoginTab", "click", (e) => {
     e.target.classList.add("active");
-    document.getElementById("showRegisterTab").classList.remove("active");
-    document.getElementById("loginForm").classList.remove("hidden");
-    document.getElementById("registerForm").classList.add("hidden");
+    document.getElementById("showRegisterTab")?.classList.remove("active");
+    document.getElementById("loginForm")?.classList.remove("hidden");
+    document.getElementById("registerForm")?.classList.add("hidden");
     document.getElementById("authError").textContent = "";
 });
 
-document.getElementById("showRegisterTab").addEventListener("click", (e) => {
+on("showRegisterTab", "click", (e) => {
     e.target.classList.add("active");
-    document.getElementById("showLoginTab").classList.remove("active");
-    document.getElementById("registerForm").classList.remove("hidden");
-    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("showLoginTab")?.classList.remove("active");
+    document.getElementById("registerForm")?.classList.remove("hidden");
+    document.getElementById("loginForm")?.classList.add("hidden");
     document.getElementById("authError").textContent = "";
 });
 
-document.getElementById("regRole").addEventListener("change", (e) => {
+on("regRole", "change", (e) => {
     const role = e.target.value;
-    document.getElementById("studentLevelGroup").classList.toggle("hidden", role !== "student");
-    document.getElementById("profLevelGroup").classList.toggle("hidden", role !== "professor");
+    document.getElementById("studentLevelGroup")?.classList.toggle("hidden", role !== "student");
+    document.getElementById("profLevelGroup")?.classList.toggle("hidden", role !== "professor");
 });
 
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
+on("loginForm", "submit", async (e) => {
     e.preventDefault();
     try {
-        const selectedFacultyId = document.getElementById("loginFaculty").value;
         const res = await api.login({
-            facultyId: selectedFacultyId,
+            facultyId: document.getElementById("loginFaculty").value,
             email: document.getElementById("loginEmail").value,
             password: document.getElementById("loginPassword").value
         });
@@ -265,7 +315,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     }
 });
 
-document.getElementById("registerForm").addEventListener("submit", async (e) => {
+on("registerForm", "submit", async (e) => {
     e.preventDefault();
     const payload = {
         role: document.getElementById("regRole").value,
@@ -293,52 +343,89 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
     }
 });
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
+on("logoutBtn", "click", () => {
     api.setToken(null);
     location.reload();
 });
 
-// Profile Editing
-const profileForm = document.getElementById("profileForm");
-document.getElementById("editProfileBtn").addEventListener("click", () => {
+// Profile Editing & Avatar Upload
+on("editProfileBtn", "click", () => {
     document.getElementById("editName").value = currentUser.name;
     document.getElementById("editBio").value = currentUser.bio || "";
     document.getElementById("editLinkedin").value = currentUser.socialLinks?.linkedin || "";
     document.getElementById("editGithub").value = currentUser.socialLinks?.github || "";
     document.getElementById("editBehance").value = currentUser.socialLinks?.behance || "";
     document.getElementById("editPortfolio").value = currentUser.socialLinks?.portfolio || "";
+    document.getElementById("profileError").textContent = "";
+    const profSuccess = document.getElementById("profileSuccess");
+    if (profSuccess) profSuccess.textContent = "";
 
     const deptWrap = document.getElementById("editDeptWrapper");
     const lvlWrap = document.getElementById("editLevelWrapper");
 
     if (currentUser.role === "student" || currentUser.role === "professor") {
         const faculty = getFacultyById(currentUser.facultyId);
-        deptWrap.classList.remove("hidden");
+        deptWrap?.classList.remove("hidden");
         const deptSel = document.getElementById("editDepartment");
-        deptSel.innerHTML = "";
-        faculty.departments.forEach((d) => deptSel.add(new Option(d, d)));
-        deptSel.value = currentUser.department;
+        if (deptSel) {
+            deptSel.innerHTML = "";
+            faculty.departments.forEach((d) => deptSel.add(new Option(d, d)));
+            deptSel.value = currentUser.department;
+        }
 
         if (currentUser.role === "student") {
-            lvlWrap.classList.remove("hidden");
+            lvlWrap?.classList.remove("hidden");
             const editLvl = document.getElementById("editLevel");
-            editLvl.innerHTML = "";
-            for (let y = 1; y <= faculty.years; y++) editLvl.add(new Option(`Year ${y}`, y));
-            editLvl.value = currentUser.level;
+            if (editLvl) {
+                editLvl.innerHTML = "";
+                for (let y = 1; y <= faculty.years; y++) editLvl.add(new Option(`Year ${y}`, y));
+                editLvl.value = currentUser.level;
+            }
         } else {
-            lvlWrap.classList.add("hidden");
+            lvlWrap?.classList.add("hidden");
         }
     } else {
-        deptWrap.classList.add("hidden");
-        lvlWrap.classList.add("hidden");
+        deptWrap?.classList.add("hidden");
+        lvlWrap?.classList.add("hidden");
     }
 
-    profileForm.classList.remove("hidden");
+    document.getElementById("profileForm")?.classList.remove("hidden");
 });
 
-document.getElementById("cancelProfileBtn").addEventListener("click", () => profileForm.classList.add("hidden"));
+on("cancelProfileBtn", "click", () => document.getElementById("profileForm")?.classList.add("hidden"));
 
-profileForm.addEventListener("submit", async (e) => {
+on("uploadAvatarBtn", "click", async () => {
+    const file = document.getElementById("avatarFileInput")?.files[0];
+    document.getElementById("profileError").textContent = "";
+    const profSuccess = document.getElementById("profileSuccess");
+    if (profSuccess) profSuccess.textContent = "";
+
+    if (!file) {
+        document.getElementById("profileError").textContent = "Please choose a JPG, PNG, or WebP photo first.";
+        return;
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        document.getElementById("profileError").textContent = "Profile picture must be JPG, PNG, or WebP.";
+        return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+        document.getElementById("profileError").textContent = "Profile picture must be 4 MB or less.";
+        return;
+    }
+
+    try {
+        const fd = new FormData();
+        fd.append("avatar", file);
+        currentUser = await api.uploadAvatar(fd);
+        ui.renderProfile(currentUser);
+        document.getElementById("avatarFileInput").value = "";
+        if (profSuccess) profSuccess.textContent = "Profile picture updated!";
+    } catch (err) {
+        document.getElementById("profileError").textContent = err.message;
+    }
+});
+
+on("profileForm", "submit", async (e) => {
     e.preventDefault();
     const payload = {
         name: document.getElementById("editName").value,
@@ -364,8 +451,8 @@ profileForm.addEventListener("submit", async (e) => {
 
     try {
         currentUser = await api.updateProfile(payload);
-        renderProfile(currentUser);
-        profileForm.classList.add("hidden");
+        ui.renderProfile(currentUser);
+        document.getElementById("profileForm")?.classList.add("hidden");
         document.getElementById("profileError").textContent = "";
     } catch (err) {
         document.getElementById("profileError").textContent = err.message;
@@ -374,19 +461,18 @@ profileForm.addEventListener("submit", async (e) => {
 
 // Student Records CRUD
 function applyFilterAndRender() {
-    const cat = document.getElementById("categoryFilter").value;
-    const status = document.getElementById("statusFilter").value;
+    const cat = document.getElementById("categoryFilter")?.value || "ALL";
+    const status = document.getElementById("statusFilter")?.value || "ALL";
     const filtered = allRecords.filter((r) => {
         const catOk = cat === "ALL" || r.category === cat;
         const statusOk = status === "ALL" || r.status === status;
         return catOk && statusOk;
     });
-    renderRecords(filtered, startEditRecord, handleDeleteRecord);
+    ui.renderRecords(filtered, startEditRecord, handleDeleteRecord);
 }
 
-const recordForm = document.getElementById("recordForm");
 function resetRecordForm() {
-    recordForm.reset();
+    document.getElementById("recordForm")?.reset();
     document.getElementById("recordId").value = "";
     document.getElementById("recordFormTitle").textContent = "Submit Achievement for Faculty Verification";
     document.getElementById("descCounter").textContent = "0 / 450";
@@ -395,15 +481,15 @@ function resetRecordForm() {
     document.querySelectorAll(".skill-chip").forEach((c) => c.classList.remove("selected"));
 }
 
-document.getElementById("toggleRecordFormBtn").addEventListener("click", () => {
+on("toggleRecordFormBtn", "click", () => {
     resetRecordForm();
-    recordForm.classList.toggle("hidden");
+    document.getElementById("recordForm")?.classList.toggle("hidden");
 });
-document.getElementById("cancelRecordBtn").addEventListener("click", () => {
+on("cancelRecordBtn", "click", () => {
     resetRecordForm();
-    recordForm.classList.add("hidden");
+    document.getElementById("recordForm")?.classList.add("hidden");
 });
-document.getElementById("recordDescription").addEventListener("input", (e) => {
+on("recordDescription", "input", (e) => {
     document.getElementById("descCounter").textContent = `${e.target.value.length} / 450`;
 });
 
@@ -422,10 +508,10 @@ function startEditRecord(id) {
     document.querySelectorAll(".skill-chip").forEach((c) => {
         if (selectedSkills.has(c.dataset.skill)) c.classList.add("selected");
     });
-    recordForm.classList.remove("hidden");
+    document.getElementById("recordForm")?.classList.remove("hidden");
 }
 
-recordForm.addEventListener("submit", async (e) => {
+on("recordForm", "submit", async (e) => {
     e.preventDefault();
     const file = document.getElementById("recordAttachment").files[0];
     const fileErr = validateAttachment(file, config.limits);
@@ -452,7 +538,7 @@ recordForm.addEventListener("submit", async (e) => {
             allRecords.unshift(created);
         }
         resetRecordForm();
-        recordForm.classList.add("hidden");
+        document.getElementById("recordForm")?.classList.add("hidden");
         applyFilterAndRender();
     } catch (err) {
         document.getElementById("recordError").textContent = err.message;
@@ -466,8 +552,8 @@ async function handleDeleteRecord(id) {
     applyFilterAndRender();
 }
 
-document.getElementById("categoryFilter").addEventListener("change", applyFilterAndRender);
-document.getElementById("statusFilter").addEventListener("change", applyFilterAndRender);
+on("categoryFilter", "change", applyFilterAndRender);
+on("statusFilter", "change", applyFilterAndRender);
 
 // Student Course Registration
 function updateCreditCounter() {
@@ -475,10 +561,11 @@ function updateCreditCounter() {
     document.querySelectorAll(".course-cb:checked").forEach((cb) => {
         total += Number(cb.dataset.credits || 0);
     });
-    document.getElementById("selectedCredits").textContent = total;
+    const counter = document.getElementById("selectedCredits");
+    if (counter) counter.textContent = total;
 }
 
-document.getElementById("saveCoursesBtn").addEventListener("click", async () => {
+on("saveCoursesBtn", "click", async () => {
     const selected = [...document.querySelectorAll(".course-cb:checked")].map((cb) => cb.dataset.code);
     document.getElementById("courseError").textContent = "";
     document.getElementById("courseSuccess").textContent = "";
@@ -486,7 +573,7 @@ document.getElementById("saveCoursesBtn").addEventListener("click", async () => 
         const res = await api.registerCourses(selected);
         document.getElementById("courseSuccess").textContent = `${res.message} (${res.totalCredits} credit hours).`;
         const courseData = await api.getCourses();
-        renderStudentOfficialReport(currentUser, courseData, allRecords);
+        ui.renderStudentOfficialReport(currentUser, courseData, allRecords);
     } catch (err) {
         document.getElementById("courseError").textContent = err.message;
     }
@@ -498,7 +585,7 @@ async function handleClaimSubject(code) {
     try {
         await api.claimCourse(code);
         const catalog = await api.getCourses();
-        renderProfessorSubjectPool(catalog.courses, currentUser.id, handleClaimSubject, handleReleaseSubject);
+        ui.renderProfessorSubjectPool(catalog.courses, currentUser.id, handleClaimSubject, handleReleaseSubject);
     } catch (err) {
         document.getElementById("profSubjectError").textContent = err.message;
     }
@@ -508,7 +595,7 @@ async function handleReleaseSubject(code) {
     await api.releaseCourse(code);
     if (currentUser.role === "professor") {
         const catalog = await api.getCourses();
-        renderProfessorSubjectPool(catalog.courses, currentUser.id, handleClaimSubject, handleReleaseSubject);
+        ui.renderProfessorSubjectPool(catalog.courses, currentUser.id, handleClaimSubject, handleReleaseSubject);
     } else {
         await refreshDeanWorkspace();
     }
@@ -519,8 +606,8 @@ async function handleProfessorDecision(recordId, decision, reviewNote) {
     if (currentUser.role === "faculty_principal") {
         await refreshDeanWorkspace();
     } else {
-        const pending = await api.getPendingRecords();
-        renderReviewQueue(pending, handleProfessorDecision);
+        pendingCache = await api.getPendingRecords();
+        applyReviewYearFilter();
     }
 }
 
@@ -534,25 +621,27 @@ function startEditSubjectDean(course) {
     document.getElementById("subYear").value = course.year;
     document.getElementById("subSemester").value = course.semester;
     document.getElementById("subCredits").value = course.credits;
+    const subDept = document.getElementById("subDept");
+    if (subDept) subDept.value = course.department || "All";
     document.getElementById("subMinGpa").value = course.minGpa;
     document.getElementById("subPrereqs").value = (course.prerequisites || []).join(", ");
     document.getElementById("saveSubjectBtn").textContent = "Save Subject Changes";
-    document.getElementById("cancelEditSubjectBtn").classList.remove("hidden");
-    document.getElementById("adminSubjectForm").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("cancelEditSubjectBtn")?.classList.remove("hidden");
+    document.getElementById("adminSubjectForm")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function resetDeanSubjectForm() {
-    document.getElementById("adminSubjectForm").reset();
+    document.getElementById("adminSubjectForm")?.reset();
     document.getElementById("editSubjectMode").value = "create";
     document.getElementById("adminSubjectFormTitle").textContent = "Faculty Curriculum Manager — Add or Edit Subject";
     document.getElementById("subCode").disabled = false;
     document.getElementById("saveSubjectBtn").textContent = "Publish Subject to Curriculum";
-    document.getElementById("cancelEditSubjectBtn").classList.add("hidden");
+    document.getElementById("cancelEditSubjectBtn")?.classList.add("hidden");
 }
 
-document.getElementById("cancelEditSubjectBtn").addEventListener("click", resetDeanSubjectForm);
+on("cancelEditSubjectBtn", "click", resetDeanSubjectForm);
 
-document.getElementById("adminSubjectForm").addEventListener("submit", async (e) => {
+on("adminSubjectForm", "submit", async (e) => {
     e.preventDefault();
     document.getElementById("adminSubError").textContent = "";
     document.getElementById("adminSubSuccess").textContent = "";
@@ -565,6 +654,7 @@ document.getElementById("adminSubjectForm").addEventListener("submit", async (e)
         year: document.getElementById("subYear").value,
         semester: document.getElementById("subSemester").value,
         credits: document.getElementById("subCredits").value,
+        department: document.getElementById("subDept")?.value || "All",
         minGpa: document.getElementById("subMinGpa").value,
         prerequisites: document
             .getElementById("subPrereqs")
@@ -594,23 +684,23 @@ async function handleDeanTranscriptUpdate(studentId, updates) {
 }
 
 // University Principal Roster Filter & News Publishing
-document.getElementById("uniFacultyFilter").addEventListener("change", (e) => {
+on("uniFacultyFilter", "change", (e) => {
     if (uniOverviewCache) {
-        renderUniversityPrincipalDashboard(uniOverviewCache, e.target.value);
+        ui.renderUniversityPrincipalDashboard(uniOverviewCache, e.target.value);
     }
 });
 
-document.getElementById("uniNewsForm").addEventListener("submit", async (e) => {
+on("uniNewsForm", "submit", async (e) => {
     e.preventDefault();
     await api.publishUniversityNews({
         tag: document.getElementById("newsTag").value,
         title: document.getElementById("newsTitle").value,
         summary: document.getElementById("newsSummary").value
     });
-    document.getElementById("uniNewsForm").reset();
+    document.getElementById("uniNewsForm")?.reset();
     document.getElementById("newsSuccess").textContent = "Bulletin published to the PSU landing page.";
     uniOverviewCache = await api.getUniversityOverview();
-    renderUniversityPrincipalDashboard(
+    ui.renderUniversityPrincipalDashboard(
         uniOverviewCache,
         document.getElementById("uniFacultyFilter").value
     );

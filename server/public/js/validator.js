@@ -1,60 +1,43 @@
-const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const STRONG_PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 
-export function validateRegistrationClient({ name, email, password }) {
-    if (!name || name.trim().length < 3) {
-        return "Please enter your full name (at least 3 characters).";
-    }
-    if (!EMAIL_REGEX.test(email.trim())) {
-        return "Please enter a valid email address (e.g., name@eng.psu.edu.eg).";
-    }
-    if (!STRONG_PASSWORD_REGEX.test(password)) {
-        return "Password must be at least 8 characters and include uppercase, lowercase, and a number.";
+export function validateRegistrationClient({ name, email, password, facultyId, department }) {
+    if (!facultyId) return "Please select a Port Said University faculty.";
+    if (!department) return "Please select your academic department.";
+    if (!name || name.trim().length < 3) return "Full name must be at least 3 characters.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Enter a valid university email.";
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)) {
+        return "Password must be 8+ characters with uppercase, lowercase, and a number.";
     }
     return null;
 }
 
 export function validateAttachment(file, limits) {
     if (!file) return null;
-    const allowedMimes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp",
-        "application/pdf",
-        "application/msword",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "application/vnd.ms-powerpoint",
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-    ];
-
-    if (!allowedMimes.includes(file.type)) {
-        return "Unsupported format. Upload JPG, PNG, WebP, PDF, DOC, DOCX, PPT, or PPTX.";
+    if (!ALLOWED_TYPES.has(file.type)) {
+        return "Only JPG, PNG, WebP images or PDF files are allowed.";
     }
-    if (file.size > limits.docMaxBytes) {
-        return "File exceeds the 10 MB maximum upload limit.";
+    const maxBytes = limits?.fileMaxBytes || 8 * 1024 * 1024;
+    if (file.size > maxBytes) {
+        return "File size must be 8 MB or less.";
     }
     return null;
 }
 
-export function validateUrls(links, allowedDomains) {
-    const checks = [
-        { value: links.linkedin, strict: true },
-        { value: links.github, strict: true },
-        { value: links.behance, strict: true },
-        { value: links.portfolio, strict: false }
-    ];
-
-    for (const item of checks) {
-        if (!item.value) continue;
+export function validateUrls(socialLinks, allowedDomains) {
+    for (const [key, raw] of Object.entries(socialLinks)) {
+        if (!raw || !raw.trim()) continue;
         try {
-            const url = new URL(item.value);
-            if (item.strict) {
-                const host = url.hostname.replace(/^www\./, "").toLowerCase();
-                const ok = allowedDomains.some((d) => host === d || host.endsWith(`.${d}`));
-                if (!ok) return `Domain ${host} is not in the approved platform list.`;
+            const parsed = new URL(raw.trim());
+            if (key === "portfolio") {
+                if (parsed.protocol !== "https:") return "Portfolio URL must start with https://";
+                continue;
+            }
+            const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+            if (!allowedDomains.some((d) => host === d || host.endsWith(`.${d}`))) {
+                return `Invalid domain for ${key}. Allowed: ${allowedDomains.join(", ")}`;
             }
         } catch {
-            return `Invalid URL format: ${item.value}`;
+            return `Invalid URL format for ${key}.`;
         }
     }
     return null;
